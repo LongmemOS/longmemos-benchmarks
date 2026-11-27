@@ -1,0 +1,17 @@
+{
+  "benchmark": "beam",
+  "version": "BEAM 1M and 10M, 45 conversations",
+  "dataset_fingerprints": {
+    "dataset manifest": "fb0261aa95cb8ed187ab5582dd3bf274027f9d67cb59c911103c507e11c7c80a",
+    "BEAM-1M": "41b5acbbb55a586b1305514ef9d9fb03365d9b3331b598a1c2dd7603d93ef533",
+    "BEAM-10M": "a4f13fe25af51d57405ae41008689c31d1421377f3efde56a024b441deb2ee65"
+  },
+  "frozen_binary_sha256": "6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba",
+  "answer_model": "deepseek-v4.1-flash-1017",
+  "judge_model": "gpt-4o-2024-08-06",
+  "rules": "Each answer receives the mean of its rubric items. A result of at least 0.5 passes. Report the pass percentage and average separately.",
+  "identity_commitments": {
+    "1M": "e668c0619741bd9d51cb878dbe4723e1cf75c38e0bb5daabbe0e1ebec16103a4",
+    "10M": "8faca73632d517bee5af2a8ab809cc69a90442dae51bdcfb2668cfd484063d19"
+  }
+}

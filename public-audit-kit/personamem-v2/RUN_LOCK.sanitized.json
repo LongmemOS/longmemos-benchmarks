@@ -1,0 +1,15 @@
+{
+  "benchmark": "personamem-v2",
+  "version": "PersonaMem-v2 128k",
+  "dataset_fingerprints": {
+    "official input manifest": "8d904d4c5b361b30dd285b56ff17ab17e81a911d396b246c9d7f4cf069d49498",
+    "official benchmark CSV": "95f2a8a324aab7baf2af937feae12731369e2abf7cad5ab3e170594cb25a3e52"
+  },
+  "frozen_binary_sha256": "6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba",
+  "answer_model": "deepseek-v4.1-flash-1017",
+  "judge_model": "gpt-4o-2024-08-06",
+  "rules": "Mean per-item judgment on a 0–1 scale. Pass requires at least 0.5.",
+  "identity_commitments": {
+    "128k": "16a5f7ee33f4ae92c121ecd16176a97be706440aa8f6ae8ef189a25ca546e7ca"
+  }
+}

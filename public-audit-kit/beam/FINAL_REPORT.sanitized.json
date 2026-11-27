@@ -1,0 +1,489 @@
+{
+  "benchmark": "beam",
+  "aggregates": [
+    {
+      "group": [
+        "all"
+      ],
+      "n": 900,
+      "sum": 587.157103,
+      "mean": 0.652397,
+      "mean_pct": 65.24,
+      "passed": 641,
+      "pass_pct": 71.22,
+      "exact": 371
+    },
+    {
+      "group": [
+        "category",
+        "type",
+        "abstention"
+      ],
+      "n": 90,
+      "sum": 65.5,
+      "mean": 0.727778,
+      "mean_pct": 72.78,
+      "passed": 68,
+      "pass_pct": 75.56,
+      "exact": 63
+    },
+    {
+      "group": [
+        "category",
+        "type",
+        "contradiction_resolution"
+      ],
+      "n": 90,
+      "sum": 46.5,
+      "mean": 0.516667,
+      "mean_pct": 51.67,
+      "passed": 63,
+      "pass_pct": 70.0,
+      "exact": 4
+    },
+    {
+      "group": [
+        "category",
+        "type",
+        "event_ordering"
+      ],
+      "n": 90,
+      "sum": 44.092244,
+      "mean": 0.489914,
+      "mean_pct": 48.99,
+      "passed": 49,
+      "pass_pct": 54.44,
+      "exact": 0
+    },
+    {
+      "group": [
+        "category",
+        "type",
+        "information_extraction"
+      ],
+      "n": 90,
+      "sum": 65.468452,
+      "mean": 0.727427,
+      "mean_pct": 72.74,
+      "passed": 70,
+      "pass_pct": 77.78,
+      "exact": 49
+    },
+    {
+      "group": [
+        "category",
+        "type",
+        "instruction_following"
+      ],
+      "n": 90,
+      "sum": 76.416666,
+      "mean": 0.849074,
+      "mean_pct": 84.91,
+      "passed": 79,
+      "pass_pct": 87.78,
+      "exact": 68
+    },
+    {
+      "group": [
+        "category",
+        "type",
+        "knowledge_update"
+      ],
+      "n": 90,
+      "sum": 63.0,
+      "mean": 0.7,
+      "mean_pct": 70.0,
+      "passed": 65,
+      "pass_pct": 72.22,
+      "exact": 60
+    },
+    {
+      "group": [
+        "category",
+        "type",
+        "multi_session_reasoning"
+      ],
+      "n": 90,
+      "sum": 49.630951,
+      "mean": 0.551455,
+      "mean_pct": 55.15,
+      "passed": 56,
+      "pass_pct": 62.22,
+      "exact": 22
+    },
+    {
+      "group": [
+        "category",
+        "type",
+        "preference_following"
+      ],
+      "n": 90,
+      "sum": 76.916667,
+      "mean": 0.85463,
+      "mean_pct": 85.46,
+      "passed": 82,
+      "pass_pct": 91.11,
+      "exact": 65
+    },
+    {
+      "group": [
+        "category",
+        "type",
+        "summarization"
+      ],
+      "n": 90,
+      "sum": 53.04879,
+      "mean": 0.589431,
+      "mean_pct": 58.94,
+      "passed": 58,
+      "pass_pct": 64.44,
+      "exact": 6
+    },
+    {
+      "group": [
+        "category",
+        "type",
+        "temporal_reasoning"
+      ],
+      "n": 90,
+      "sum": 46.583333,
+      "mean": 0.517593,
+      "mean_pct": 51.76,
+      "passed": 51,
+      "pass_pct": 56.67,
+      "exact": 34
+    },
+    {
+      "group": [
+        "split",
+        "10M"
+      ],
+      "n": 200,
+      "sum": 114.250287,
+      "mean": 0.571251,
+      "mean_pct": 57.13,
+      "passed": 124,
+      "pass_pct": 62.0,
+      "exact": 82
+    },
+    {
+      "group": [
+        "split",
+        "1M"
+      ],
+      "n": 700,
+      "sum": 472.906816,
+      "mean": 0.675581,
+      "mean_pct": 67.56,
+      "passed": 517,
+      "pass_pct": 73.86,
+      "exact": 289
+    },
+    {
+      "group": [
+        "split-category",
+        "10M",
+        "type",
+        "abstention"
+      ],
+      "n": 20,
+      "sum": 16.0,
+      "mean": 0.8,
+      "mean_pct": 80.0,
+      "passed": 16,
+      "pass_pct": 80.0,
+      "exact": 16
+    },
+    {
+      "group": [
+        "split-category",
+        "10M",
+        "type",
+        "contradiction_resolution"
+      ],
+      "n": 20,
+      "sum": 10.625,
+      "mean": 0.53125,
+      "mean_pct": 53.13,
+      "passed": 16,
+      "pass_pct": 80.0,
+      "exact": 1
+    },
+    {
+      "group": [
+        "split-category",
+        "10M",
+        "type",
+        "event_ordering"
+      ],
+      "n": 20,
+      "sum": 8.800288,
+      "mean": 0.440014,
+      "mean_pct": 44.0,
+      "passed": 10,
+      "pass_pct": 50.0,
+      "exact": 0
+    },
+    {
+      "group": [
+        "split-category",
+        "10M",
+        "type",
+        "information_extraction"
+      ],
+      "n": 20,
+      "sum": 12.0,
+      "mean": 0.6,
+      "mean_pct": 60.0,
+      "passed": 12,
+      "pass_pct": 60.0,
+      "exact": 12
+    },
+    {
+      "group": [
+        "split-category",
+        "10M",
+        "type",
+        "instruction_following"
+      ],
+      "n": 20,
+      "sum": 15.25,
+      "mean": 0.7625,
+      "mean_pct": 76.25,
+      "passed": 16,
+      "pass_pct": 80.0,
+      "exact": 14
+    },
+    {
+      "group": [
+        "split-category",
+        "10M",
+        "type",
+        "knowledge_update"
+      ],
+      "n": 20,
+      "sum": 16.5,
+      "mean": 0.825,
+      "mean_pct": 82.5,
+      "passed": 17,
+      "pass_pct": 85.0,
+      "exact": 16
+    },
+    {
+      "group": [
+        "split-category",
+        "10M",
+        "type",
+        "multi_session_reasoning"
+      ],
+      "n": 20,
+      "sum": 3.408333,
+      "mean": 0.170417,
+      "mean_pct": 17.04,
+      "passed": 3,
+      "pass_pct": 15.0,
+      "exact": 2
+    },
+    {
+      "group": [
+        "split-category",
+        "10M",
+        "type",
+        "preference_following"
+      ],
+      "n": 20,
+      "sum": 14.5,
+      "mean": 0.725,
+      "mean_pct": 72.5,
+      "passed": 16,
+      "pass_pct": 80.0,
+      "exact": 13
+    },
+    {
+      "group": [
+        "split-category",
+        "10M",
+        "type",
+        "summarization"
+      ],
+      "n": 20,
+      "sum": 10.166666,
+      "mean": 0.508333,
+      "mean_pct": 50.83,
+      "passed": 11,
+      "pass_pct": 55.0,
+      "exact": 2
+    },
+    {
+      "group": [
+        "split-category",
+        "10M",
+        "type",
+        "temporal_reasoning"
+      ],
+      "n": 20,
+      "sum": 7.0,
+      "mean": 0.35,
+      "mean_pct": 35.0,
+      "passed": 7,
+      "pass_pct": 35.0,
+      "exact": 6
+    },
+    {
+      "group": [
+        "split-category",
+        "1M",
+        "type",
+        "abstention"
+      ],
+      "n": 70,
+      "sum": 49.5,
+      "mean": 0.707143,
+      "mean_pct": 70.71,
+      "passed": 52,
+      "pass_pct": 74.29,
+      "exact": 47
+    },
+    {
+      "group": [
+        "split-category",
+        "1M",
+        "type",
+        "contradiction_resolution"
+      ],
+      "n": 70,
+      "sum": 35.875,
+      "mean": 0.5125,
+      "mean_pct": 51.25,
+      "passed": 47,
+      "pass_pct": 67.14,
+      "exact": 3
+    },
+    {
+      "group": [
+        "split-category",
+        "1M",
+        "type",
+        "event_ordering"
+      ],
+      "n": 70,
+      "sum": 35.291956,
+      "mean": 0.504171,
+      "mean_pct": 50.42,
+      "passed": 39,
+      "pass_pct": 55.71,
+      "exact": 0
+    },
+    {
+      "group": [
+        "split-category",
+        "1M",
+        "type",
+        "information_extraction"
+      ],
+      "n": 70,
+      "sum": 53.468452,
+      "mean": 0.763835,
+      "mean_pct": 76.38,
+      "passed": 58,
+      "pass_pct": 82.86,
+      "exact": 37
+    },
+    {
+      "group": [
+        "split-category",
+        "1M",
+        "type",
+        "instruction_following"
+      ],
+      "n": 70,
+      "sum": 61.166666,
+      "mean": 0.87381,
+      "mean_pct": 87.38,
+      "passed": 63,
+      "pass_pct": 90.0,
+      "exact": 54
+    },
+    {
+      "group": [
+        "split-category",
+        "1M",
+        "type",
+        "knowledge_update"
+      ],
+      "n": 70,
+      "sum": 46.5,
+      "mean": 0.664286,
+      "mean_pct": 66.43,
+      "passed": 48,
+      "pass_pct": 68.57,
+      "exact": 44
+    },
+    {
+      "group": [
+        "split-category",
+        "1M",
+        "type",
+        "multi_session_reasoning"
+      ],
+      "n": 70,
+      "sum": 46.222618,
+      "mean": 0.660323,
+      "mean_pct": 66.03,
+      "passed": 53,
+      "pass_pct": 75.71,
+      "exact": 20
+    },
+    {
+      "group": [
+        "split-category",
+        "1M",
+        "type",
+        "preference_following"
+      ],
+      "n": 70,
+      "sum": 62.416667,
+      "mean": 0.891667,
+      "mean_pct": 89.17,
+      "passed": 66,
+      "pass_pct": 94.29,
+      "exact": 52
+    },
+    {
+      "group": [
+        "split-category",
+        "1M",
+        "type",
+        "summarization"
+      ],
+      "n": 70,
+      "sum": 42.882124,
+      "mean": 0.612602,
+      "mean_pct": 61.26,
+      "passed": 47,
+      "pass_pct": 67.14,
+      "exact": 4
+    },
+    {
+      "group": [
+        "split-category",
+        "1M",
+        "type",
+        "temporal_reasoning"
+      ],
+      "n": 70,
+      "sum": 39.583333,
+      "mean": 0.565476,
+      "mean_pct": 56.55,
+      "passed": 44,
+      "pass_pct": 62.86,
+      "exact": 28
+    }
+  ],
+  "primary_measures": {
+    "overall_pass_pct": 71.22,
+    "1M_pass_pct": 73.86,
+    "10M_pass_pct": 62.0,
+    "10M_rubric_mean_pct": 57.13
+  }
+}

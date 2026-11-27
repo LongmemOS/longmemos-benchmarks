@@ -1,0 +1,14 @@
+{
+  "benchmark": "locomo",
+  "version": "LoCoMo10, ten conversations",
+  "dataset_fingerprints": {
+    "official dataset": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4"
+  },
+  "frozen_binary_sha256": "6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba",
+  "answer_model": "deepseek-v4.1-flash-1017",
+  "judge_model": "gpt-4o-2024-08-06",
+  "rules": "Binary reader-answer judgments. Report categories 1–4 separately from category 5 and from the five-category total.",
+  "identity_commitments": {
+    "all": "7a142c397b1518b851115a45d43de21a1734701d34db7ec1adbe97384c857ebb"
+  }
+}

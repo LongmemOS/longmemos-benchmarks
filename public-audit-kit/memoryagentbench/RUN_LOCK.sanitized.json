@@ -1,0 +1,15 @@
+{
+  "benchmark": "memoryagentbench",
+  "version": "MemoryAgentBench canonical",
+  "dataset_fingerprints": {
+    "official input manifest": "9dbe8b5eb4287088c5e3b3bb7e0ca426f0a4193dbc3c0d83a8614e041d9983be",
+    "context manifest": "6a0ad0d76c2714ad92a64c0568530e4d5671a5915cccb86f54ae8daebbd47933"
+  },
+  "frozen_binary_sha256": "6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba",
+  "answer_model": "deepseek-v4.1-flash-1017",
+  "judge_model": "gpt-4o-2024-08-06",
+  "rules": "Five dimensions; primary metrics as assigned per task. A value of at least 0.5 passes.",
+  "identity_commitments": {
+    "full": "fa50733fe09b84cfa418e8ad0bda3959eece8888d090f4092a9ccefd96709942"
+  }
+}

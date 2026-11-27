@@ -1,0 +1,237 @@
+{
+  "benchmark": "locomo",
+  "aggregates": [
+    {
+      "group": [
+        "all"
+      ],
+      "n": 1986,
+      "sum": 1720.0,
+      "mean": 0.866062,
+      "mean_pct": 86.61,
+      "passed": 1720,
+      "pass_pct": 86.61,
+      "exact": 1720
+    },
+    {
+      "group": [
+        "category",
+        "tier",
+        "1–4"
+      ],
+      "n": 1540,
+      "sum": 1430.0,
+      "mean": 0.928571,
+      "mean_pct": 92.86,
+      "passed": 1430,
+      "pass_pct": 92.86,
+      "exact": 1430
+    },
+    {
+      "group": [
+        "category",
+        "tier",
+        "5"
+      ],
+      "n": 446,
+      "sum": 290.0,
+      "mean": 0.650224,
+      "mean_pct": 65.02,
+      "passed": 290,
+      "pass_pct": 65.02,
+      "exact": 290
+    },
+    {
+      "group": [
+        "category",
+        "type",
+        "1"
+      ],
+      "n": 282,
+      "sum": 255.0,
+      "mean": 0.904255,
+      "mean_pct": 90.43,
+      "passed": 255,
+      "pass_pct": 90.43,
+      "exact": 255
+    },
+    {
+      "group": [
+        "category",
+        "type",
+        "2"
+      ],
+      "n": 321,
+      "sum": 299.0,
+      "mean": 0.931464,
+      "mean_pct": 93.15,
+      "passed": 299,
+      "pass_pct": 93.15,
+      "exact": 299
+    },
+    {
+      "group": [
+        "category",
+        "type",
+        "3"
+      ],
+      "n": 96,
+      "sum": 72.0,
+      "mean": 0.75,
+      "mean_pct": 75.0,
+      "passed": 72,
+      "pass_pct": 75.0,
+      "exact": 72
+    },
+    {
+      "group": [
+        "category",
+        "type",
+        "4"
+      ],
+      "n": 841,
+      "sum": 804.0,
+      "mean": 0.956005,
+      "mean_pct": 95.6,
+      "passed": 804,
+      "pass_pct": 95.6,
+      "exact": 804
+    },
+    {
+      "group": [
+        "category",
+        "type",
+        "5"
+      ],
+      "n": 446,
+      "sum": 290.0,
+      "mean": 0.650224,
+      "mean_pct": 65.02,
+      "passed": 290,
+      "pass_pct": 65.02,
+      "exact": 290
+    },
+    {
+      "group": [
+        "split",
+        "all"
+      ],
+      "n": 1986,
+      "sum": 1720.0,
+      "mean": 0.866062,
+      "mean_pct": 86.61,
+      "passed": 1720,
+      "pass_pct": 86.61,
+      "exact": 1720
+    },
+    {
+      "group": [
+        "split-category",
+        "all",
+        "tier",
+        "1–4"
+      ],
+      "n": 1540,
+      "sum": 1430.0,
+      "mean": 0.928571,
+      "mean_pct": 92.86,
+      "passed": 1430,
+      "pass_pct": 92.86,
+      "exact": 1430
+    },
+    {
+      "group": [
+        "split-category",
+        "all",
+        "tier",
+        "5"
+      ],
+      "n": 446,
+      "sum": 290.0,
+      "mean": 0.650224,
+      "mean_pct": 65.02,
+      "passed": 290,
+      "pass_pct": 65.02,
+      "exact": 290
+    },
+    {
+      "group": [
+        "split-category",
+        "all",
+        "type",
+        "1"
+      ],
+      "n": 282,
+      "sum": 255.0,
+      "mean": 0.904255,
+      "mean_pct": 90.43,
+      "passed": 255,
+      "pass_pct": 90.43,
+      "exact": 255
+    },
+    {
+      "group": [
+        "split-category",
+        "all",
+        "type",
+        "2"
+      ],
+      "n": 321,
+      "sum": 299.0,
+      "mean": 0.931464,
+      "mean_pct": 93.15,
+      "passed": 299,
+      "pass_pct": 93.15,
+      "exact": 299
+    },
+    {
+      "group": [
+        "split-category",
+        "all",
+        "type",
+        "3"
+      ],
+      "n": 96,
+      "sum": 72.0,
+      "mean": 0.75,
+      "mean_pct": 75.0,
+      "passed": 72,
+      "pass_pct": 75.0,
+      "exact": 72
+    },
+    {
+      "group": [
+        "split-category",
+        "all",
+        "type",
+        "4"
+      ],
+      "n": 841,
+      "sum": 804.0,
+      "mean": 0.956005,
+      "mean_pct": 95.6,
+      "passed": 804,
+      "pass_pct": 95.6,
+      "exact": 804
+    },
+    {
+      "group": [
+        "split-category",
+        "all",
+        "type",
+        "5"
+      ],
+      "n": 446,
+      "sum": 290.0,
+      "mean": 0.650224,
+      "mean_pct": 65.02,
+      "passed": 290,
+      "pass_pct": 65.02,
+      "exact": 290
+    }
+  ],
+  "primary_measures": {
+    "four_category_accuracy_pct": 92.86,
+    "five_category_accuracy_pct": 86.61
+  }
+}

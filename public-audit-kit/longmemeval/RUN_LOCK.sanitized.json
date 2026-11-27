@@ -1,0 +1,18 @@
+{
+  "benchmark": "longmemeval",
+  "version": "English cleaned S and M, 500 questions per split",
+  "dataset_fingerprints": {
+    "M partition A": "9f594b92abeae4de615ce179c1cb351a1fcaddd002bdb0bf877b91ad46fddab1",
+    "M partition B": "2a5ca54bbcce29ad9ff78e156519bb8f02b95855321361c6a04abbd5f2bb91e9",
+    "S input": "53b845990b898f8a9341f4e6504c15db8ef32521bcfda746396ee2f1815b12ee",
+    "official reference": "821a2034d219ab45846873dd14c14f12cfe7776e73527a483f9dac095d38620c"
+  },
+  "frozen_binary_sha256": "6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba",
+  "answer_model": "deepseek-v4-1-flash-261017",
+  "judge_model": "gpt-4o-2024-08-06",
+  "rules": "Each question contributes one boolean judgment. Abstentions are included in each 500-question split.",
+  "identity_commitments": {
+    "S": "f038965c54b03632f86a59104dd77848b66e3f80c08d5fbabdd3984d16457811",
+    "M": "f038965c54b03632f86a59104dd77848b66e3f80c08d5fbabdd3984d16457811"
+  }
+}

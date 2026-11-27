@@ -1,0 +1,18 @@
+LongMemOS Public Benchmark Audit Kit
+Copyright 2026 Dalian Fidwell Technology Co., Ltd. (Fidwell Technology)
+
+Licensed under dual terms:
+1. Software, scripts, and protocol specifications (e.g., verify_public_kit.py, UAMP OpenAPI/Schema):
+   Apache License, Version 2.0 (see LICENSE-CODE).
+2. Sanitized benchmark prediction logs, judgment artifacts, and audit reports:
+   Creative Commons Attribution 4.0 International (CC-BY-4.0, see LICENSE-DATA).
+
+Upstream Benchmark Attributions:
+This audit kit contains evaluation outputs and judgment metadata derived from public academic benchmarks. All rights to the original benchmark datasets, questions, and evaluation frameworks belong strictly to their respective authors and institutions:
+- LongMemEval (ICLR 2025): Wu et al.
+- PersonaMem-v2: Bowen et al. (UPenn)
+- MemoryAgentBench (NeurIPS / ICLR ecosystem): Hu et al.
+- LoCoMo (ACL 2024): Maharana et al.
+- BEAM (ICLR 2026): Tavakoli et al.
+
+No upstream copyrighted benchmark corpora are redistributed in bulk; only sanitized per-question prediction outputs, judge verdicts, and lock metadata required for metric recomputation are included.

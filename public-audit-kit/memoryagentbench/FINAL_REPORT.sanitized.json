@@ -1,0 +1,850 @@
+{
+  "benchmark": "memoryagentbench",
+  "aggregates": [
+    {
+      "group": [
+        "all"
+      ],
+      "n": 2071,
+      "sum": 1572.323690500779,
+      "mean": 0.75921,
+      "mean_pct": 75.92,
+      "passed": 1579,
+      "pass_pct": 76.24,
+      "exact": 1531
+    },
+    {
+      "group": [
+        "category",
+        "dimension",
+        "AR"
+      ],
+      "n": 1000,
+      "sum": 868.0,
+      "mean": 0.868,
+      "mean_pct": 86.8,
+      "passed": 868,
+      "pass_pct": 86.8,
+      "exact": 868
+    },
+    {
+      "group": [
+        "category",
+        "dimension",
+        "CR-MH"
+      ],
+      "n": 100,
+      "sum": 10.0,
+      "mean": 0.1,
+      "mean_pct": 10.0,
+      "passed": 10,
+      "pass_pct": 10.0,
+      "exact": 10
+    },
+    {
+      "group": [
+        "category",
+        "dimension",
+        "CR-SH"
+      ],
+      "n": 100,
+      "sum": 91.0,
+      "mean": 0.91,
+      "mean_pct": 91.0,
+      "passed": 91,
+      "pass_pct": 91.0,
+      "exact": 91
+    },
+    {
+      "group": [
+        "category",
+        "dimension",
+        "LRU"
+      ],
+      "n": 171,
+      "sum": 100.3236905007791,
+      "mean": 0.586688,
+      "mean_pct": 58.67,
+      "passed": 100,
+      "pass_pct": 58.48,
+      "exact": 67
+    },
+    {
+      "group": [
+        "category",
+        "dimension",
+        "TTL"
+      ],
+      "n": 700,
+      "sum": 503.0,
+      "mean": 0.718571,
+      "mean_pct": 71.86,
+      "passed": 510,
+      "pass_pct": 72.86,
+      "exact": 495
+    },
+    {
+      "group": [
+        "category",
+        "source",
+        "detective_qa"
+      ],
+      "n": 71,
+      "sum": 67.0,
+      "mean": 0.943662,
+      "mean_pct": 94.37,
+      "passed": 67,
+      "pass_pct": 94.37,
+      "exact": 67
+    },
+    {
+      "group": [
+        "category",
+        "source",
+        "eventqa_full"
+      ],
+      "n": 500,
+      "sum": 421.0,
+      "mean": 0.842,
+      "mean_pct": 84.2,
+      "passed": 421,
+      "pass_pct": 84.2,
+      "exact": 421
+    },
+    {
+      "group": [
+        "category",
+        "source",
+        "factconsolidation_mh_262k"
+      ],
+      "n": 100,
+      "sum": 10.0,
+      "mean": 0.1,
+      "mean_pct": 10.0,
+      "passed": 10,
+      "pass_pct": 10.0,
+      "exact": 10
+    },
+    {
+      "group": [
+        "category",
+        "source",
+        "factconsolidation_sh_262k"
+      ],
+      "n": 100,
+      "sum": 91.0,
+      "mean": 0.91,
+      "mean_pct": 91.0,
+      "passed": 91,
+      "pass_pct": 91.0,
+      "exact": 91
+    },
+    {
+      "group": [
+        "category",
+        "source",
+        "icl_banking77_5900shot_balance"
+      ],
+      "n": 100,
+      "sum": 94.0,
+      "mean": 0.94,
+      "mean_pct": 94.0,
+      "passed": 94,
+      "pass_pct": 94.0,
+      "exact": 94
+    },
+    {
+      "group": [
+        "category",
+        "source",
+        "icl_clinic150_7050shot_balance"
+      ],
+      "n": 100,
+      "sum": 100.0,
+      "mean": 1.0,
+      "mean_pct": 100.0,
+      "passed": 100,
+      "pass_pct": 100.0,
+      "exact": 100
+    },
+    {
+      "group": [
+        "category",
+        "source",
+        "icl_nlu_8296shot_balance"
+      ],
+      "n": 100,
+      "sum": 88.0,
+      "mean": 0.88,
+      "mean_pct": 88.0,
+      "passed": 88,
+      "pass_pct": 88.0,
+      "exact": 88
+    },
+    {
+      "group": [
+        "category",
+        "source",
+        "icl_trec_coarse_6600shot_balance"
+      ],
+      "n": 100,
+      "sum": 90.0,
+      "mean": 0.9,
+      "mean_pct": 90.0,
+      "passed": 90,
+      "pass_pct": 90.0,
+      "exact": 90
+    },
+    {
+      "group": [
+        "category",
+        "source",
+        "icl_trec_fine_6400shot_balance"
+      ],
+      "n": 100,
+      "sum": 85.0,
+      "mean": 0.85,
+      "mean_pct": 85.0,
+      "passed": 85,
+      "pass_pct": 85.0,
+      "exact": 85
+    },
+    {
+      "group": [
+        "category",
+        "source",
+        "infbench_sum_eng_shots2"
+      ],
+      "n": 100,
+      "sum": 33.32369050077909,
+      "mean": 0.333237,
+      "mean_pct": 33.32,
+      "passed": 33,
+      "pass_pct": 33.0,
+      "exact": 0
+    },
+    {
+      "group": [
+        "category",
+        "source",
+        "longmemeval_s*"
+      ],
+      "n": 300,
+      "sum": 272.0,
+      "mean": 0.906667,
+      "mean_pct": 90.67,
+      "passed": 272,
+      "pass_pct": 90.67,
+      "exact": 272
+    },
+    {
+      "group": [
+        "category",
+        "source",
+        "recsys_redial_full"
+      ],
+      "n": 200,
+      "sum": 46.0,
+      "mean": 0.23,
+      "mean_pct": 23.0,
+      "passed": 53,
+      "pass_pct": 26.5,
+      "exact": 38
+    },
+    {
+      "group": [
+        "category",
+        "source",
+        "ruler_qa1_197K"
+      ],
+      "n": 100,
+      "sum": 95.0,
+      "mean": 0.95,
+      "mean_pct": 95.0,
+      "passed": 95,
+      "pass_pct": 95.0,
+      "exact": 95
+    },
+    {
+      "group": [
+        "category",
+        "source",
+        "ruler_qa2_421K"
+      ],
+      "n": 100,
+      "sum": 80.0,
+      "mean": 0.8,
+      "mean_pct": 80.0,
+      "passed": 80,
+      "pass_pct": 80.0,
+      "exact": 80
+    },
+    {
+      "group": [
+        "split",
+        "full"
+      ],
+      "n": 2071,
+      "sum": 1572.323690500779,
+      "mean": 0.75921,
+      "mean_pct": 75.92,
+      "passed": 1579,
+      "pass_pct": 76.24,
+      "exact": 1531
+    },
+    {
+      "group": [
+        "split-category",
+        "full",
+        "dimension",
+        "AR"
+      ],
+      "n": 1000,
+      "sum": 868.0,
+      "mean": 0.868,
+      "mean_pct": 86.8,
+      "passed": 868,
+      "pass_pct": 86.8,
+      "exact": 868
+    },
+    {
+      "group": [
+        "split-category",
+        "full",
+        "dimension",
+        "CR-MH"
+      ],
+      "n": 100,
+      "sum": 10.0,
+      "mean": 0.1,
+      "mean_pct": 10.0,
+      "passed": 10,
+      "pass_pct": 10.0,
+      "exact": 10
+    },
+    {
+      "group": [
+        "split-category",
+        "full",
+        "dimension",
+        "CR-SH"
+      ],
+      "n": 100,
+      "sum": 91.0,
+      "mean": 0.91,
+      "mean_pct": 91.0,
+      "passed": 91,
+      "pass_pct": 91.0,
+      "exact": 91
+    },
+    {
+      "group": [
+        "split-category",
+        "full",
+        "dimension",
+        "LRU"
+      ],
+      "n": 171,
+      "sum": 100.3236905007791,
+      "mean": 0.586688,
+      "mean_pct": 58.67,
+      "passed": 100,
+      "pass_pct": 58.48,
+      "exact": 67
+    },
+    {
+      "group": [
+        "split-category",
+        "full",
+        "dimension",
+        "TTL"
+      ],
+      "n": 700,
+      "sum": 503.0,
+      "mean": 0.718571,
+      "mean_pct": 71.86,
+      "passed": 510,
+      "pass_pct": 72.86,
+      "exact": 495
+    },
+    {
+      "group": [
+        "split-category",
+        "full",
+        "source",
+        "detective_qa"
+      ],
+      "n": 71,
+      "sum": 67.0,
+      "mean": 0.943662,
+      "mean_pct": 94.37,
+      "passed": 67,
+      "pass_pct": 94.37,
+      "exact": 67
+    },
+    {
+      "group": [
+        "split-category",
+        "full",
+        "source",
+        "eventqa_full"
+      ],
+      "n": 500,
+      "sum": 421.0,
+      "mean": 0.842,
+      "mean_pct": 84.2,
+      "passed": 421,
+      "pass_pct": 84.2,
+      "exact": 421
+    },
+    {
+      "group": [
+        "split-category",
+        "full",
+        "source",
+        "factconsolidation_mh_262k"
+      ],
+      "n": 100,
+      "sum": 10.0,
+      "mean": 0.1,
+      "mean_pct": 10.0,
+      "passed": 10,
+      "pass_pct": 10.0,
+      "exact": 10
+    },
+    {
+      "group": [
+        "split-category",
+        "full",
+        "source",
+        "factconsolidation_sh_262k"
+      ],
+      "n": 100,
+      "sum": 91.0,
+      "mean": 0.91,
+      "mean_pct": 91.0,
+      "passed": 91,
+      "pass_pct": 91.0,
+      "exact": 91
+    },
+    {
+      "group": [
+        "split-category",
+        "full",
+        "source",
+        "icl_banking77_5900shot_balance"
+      ],
+      "n": 100,
+      "sum": 94.0,
+      "mean": 0.94,
+      "mean_pct": 94.0,
+      "passed": 94,
+      "pass_pct": 94.0,
+      "exact": 94
+    },
+    {
+      "group": [
+        "split-category",
+        "full",
+        "source",
+        "icl_clinic150_7050shot_balance"
+      ],
+      "n": 100,
+      "sum": 100.0,
+      "mean": 1.0,
+      "mean_pct": 100.0,
+      "passed": 100,
+      "pass_pct": 100.0,
+      "exact": 100
+    },
+    {
+      "group": [
+        "split-category",
+        "full",
+        "source",
+        "icl_nlu_8296shot_balance"
+      ],
+      "n": 100,
+      "sum": 88.0,
+      "mean": 0.88,
+      "mean_pct": 88.0,
+      "passed": 88,
+      "pass_pct": 88.0,
+      "exact": 88
+    },
+    {
+      "group": [
+        "split-category",
+        "full",
+        "source",
+        "icl_trec_coarse_6600shot_balance"
+      ],
+      "n": 100,
+      "sum": 90.0,
+      "mean": 0.9,
+      "mean_pct": 90.0,
+      "passed": 90,
+      "pass_pct": 90.0,
+      "exact": 90
+    },
+    {
+      "group": [
+        "split-category",
+        "full",
+        "source",
+        "icl_trec_fine_6400shot_balance"
+      ],
+      "n": 100,
+      "sum": 85.0,
+      "mean": 0.85,
+      "mean_pct": 85.0,
+      "passed": 85,
+      "pass_pct": 85.0,
+      "exact": 85
+    },
+    {
+      "group": [
+        "split-category",
+        "full",
+        "source",
+        "infbench_sum_eng_shots2"
+      ],
+      "n": 100,
+      "sum": 33.32369050077909,
+      "mean": 0.333237,
+      "mean_pct": 33.32,
+      "passed": 33,
+      "pass_pct": 33.0,
+      "exact": 0
+    },
+    {
+      "group": [
+        "split-category",
+        "full",
+        "source",
+        "longmemeval_s*"
+      ],
+      "n": 300,
+      "sum": 272.0,
+      "mean": 0.906667,
+      "mean_pct": 90.67,
+      "passed": 272,
+      "pass_pct": 90.67,
+      "exact": 272
+    },
+    {
+      "group": [
+        "split-category",
+        "full",
+        "source",
+        "recsys_redial_full"
+      ],
+      "n": 200,
+      "sum": 46.0,
+      "mean": 0.23,
+      "mean_pct": 23.0,
+      "passed": 53,
+      "pass_pct": 26.5,
+      "exact": 38
+    },
+    {
+      "group": [
+        "split-category",
+        "full",
+        "source",
+        "ruler_qa1_197K"
+      ],
+      "n": 100,
+      "sum": 95.0,
+      "mean": 0.95,
+      "mean_pct": 95.0,
+      "passed": 95,
+      "pass_pct": 95.0,
+      "exact": 95
+    },
+    {
+      "group": [
+        "split-category",
+        "full",
+        "source",
+        "ruler_qa2_421K"
+      ],
+      "n": 100,
+      "sum": 80.0,
+      "mean": 0.8,
+      "mean_pct": 80.0,
+      "passed": 80,
+      "pass_pct": 80.0,
+      "exact": 80
+    }
+  ],
+  "primary_measures": {
+    "overall_mean_pct": 75.92,
+    "overall_pass_pct": 76.24,
+    "five_dimension_macro_mean_pct": 63.67,
+    "five_dimension_macro_pass_pct": 63.83
+  },
+  "canonical_conventions": {
+    "population": 2071,
+    "passed": 1579,
+    "pass_at_half": {
+      "numerator": "1579",
+      "denominator": "2071",
+      "pct": 76.24,
+      "pct_8dp": "76.24336070"
+    },
+    "sum_of_item_credit": "157232369050077908743/100000000000000000",
+    "five_conventions": {
+      "micro": {
+        "numerator": "157232369050077908743",
+        "denominator": "207100000000000000000",
+        "pct": 75.92,
+        "pct_8dp": "75.92098940",
+        "formula": "sum of native per-item credit / 2071"
+      },
+      "four_item_pooled": {
+        "numerator": "56243453219393923027",
+        "denominator": "84000000000000000000",
+        "pct": 66.96,
+        "pct_8dp": "66.95649193",
+        "formula": "(AR pooled + TTL pooled + LRU pooled + (CR-SH + CR-MH)/2)/4"
+      },
+      "four_paper_groups": {
+        "numerator": "2758473651916648640831",
+        "denominator": "4260000000000000000000",
+        "pct": 64.75,
+        "pct_8dp": "64.75290263",
+        "formula": "(mean(4 AR sources) + (mean(5 ICL) + ReDial@10)/2 + mean(2 LRU sources) + mean(2 CR sources))/4"
+      },
+      "four_equal_sources": {
+        "numerator": "6002587303833297282017",
+        "denominator": "8520000000000000000000",
+        "pct": 70.45,
+        "pct_8dp": "70.45290263",
+        "formula": "(mean(4 AR) + mean(6 TTL) + mean(2 LRU) + mean(2 CR))/4"
+      },
+      "five_split_cr": {
+        "numerator": "66848453219393923027",
+        "denominator": "105000000000000000000",
+        "pct": 63.67,
+        "pct_8dp": "63.66519354",
+        "formula": "(AR pooled + TTL pooled + LRU pooled + CR-SH + CR-MH)/5; CR accounts for 40%"
+      }
+    },
+    "by_source": {
+      "longmemeval_s*": {
+        "n": 300,
+        "passed": 272,
+        "credit_sum": "272",
+        "mean": {
+          "numerator": "68",
+          "denominator": "75",
+          "pct": 90.67,
+          "pct_8dp": "90.66666667"
+        }
+      },
+      "eventqa_full": {
+        "n": 500,
+        "passed": 421,
+        "credit_sum": "421",
+        "mean": {
+          "numerator": "421",
+          "denominator": "500",
+          "pct": 84.2,
+          "pct_8dp": "84.20000000"
+        }
+      },
+      "ruler_qa1_197K": {
+        "n": 100,
+        "passed": 95,
+        "credit_sum": "95",
+        "mean": {
+          "numerator": "19",
+          "denominator": "20",
+          "pct": 95.0,
+          "pct_8dp": "95.00000000"
+        }
+      },
+      "ruler_qa2_421K": {
+        "n": 100,
+        "passed": 80,
+        "credit_sum": "80",
+        "mean": {
+          "numerator": "4",
+          "denominator": "5",
+          "pct": 80.0,
+          "pct_8dp": "80.00000000"
+        }
+      },
+      "icl_banking77_5900shot_balance": {
+        "n": 100,
+        "passed": 94,
+        "credit_sum": "94",
+        "mean": {
+          "numerator": "47",
+          "denominator": "50",
+          "pct": 94.0,
+          "pct_8dp": "94.00000000"
+        }
+      },
+      "icl_clinic150_7050shot_balance": {
+        "n": 100,
+        "passed": 100,
+        "credit_sum": "100",
+        "mean": {
+          "numerator": "1",
+          "denominator": "1",
+          "pct": 100.0,
+          "pct_8dp": "100.00000000"
+        }
+      },
+      "icl_nlu_8296shot_balance": {
+        "n": 100,
+        "passed": 88,
+        "credit_sum": "88",
+        "mean": {
+          "numerator": "22",
+          "denominator": "25",
+          "pct": 88.0,
+          "pct_8dp": "88.00000000"
+        }
+      },
+      "icl_trec_coarse_6600shot_balance": {
+        "n": 100,
+        "passed": 90,
+        "credit_sum": "90",
+        "mean": {
+          "numerator": "9",
+          "denominator": "10",
+          "pct": 90.0,
+          "pct_8dp": "90.00000000"
+        }
+      },
+      "icl_trec_fine_6400shot_balance": {
+        "n": 100,
+        "passed": 85,
+        "credit_sum": "85",
+        "mean": {
+          "numerator": "17",
+          "denominator": "20",
+          "pct": 85.0,
+          "pct_8dp": "85.00000000"
+        }
+      },
+      "recsys_redial_full": {
+        "n": 200,
+        "passed": 53,
+        "credit_sum": "459999999999999999/10000000000000000",
+        "mean": {
+          "numerator": "459999999999999999",
+          "denominator": "2000000000000000000",
+          "pct": 23.0,
+          "pct_8dp": "23.00000000"
+        }
+      },
+      "detective_qa": {
+        "n": 71,
+        "passed": 67,
+        "credit_sum": "67",
+        "mean": {
+          "numerator": "67",
+          "denominator": "71",
+          "pct": 94.37,
+          "pct_8dp": "94.36619718"
+        }
+      },
+      "infbench_sum_eng_shots2": {
+        "n": 100,
+        "passed": 33,
+        "credit_sum": "3332369050077908753/100000000000000000",
+        "mean": {
+          "numerator": "3332369050077908753",
+          "denominator": "10000000000000000000",
+          "pct": 33.32,
+          "pct_8dp": "33.32369050"
+        }
+      },
+      "factconsolidation_sh_262k": {
+        "n": 100,
+        "passed": 91,
+        "credit_sum": "91",
+        "mean": {
+          "numerator": "91",
+          "denominator": "100",
+          "pct": 91.0,
+          "pct_8dp": "91.00000000"
+        }
+      },
+      "factconsolidation_mh_262k": {
+        "n": 100,
+        "passed": 10,
+        "credit_sum": "10",
+        "mean": {
+          "numerator": "1",
+          "denominator": "10",
+          "pct": 10.0,
+          "pct_8dp": "10.00000000"
+        }
+      }
+    },
+    "paper_group_components": {
+      "AR": {
+        "numerator": "328",
+        "denominator": "375",
+        "pct": 87.47,
+        "pct_8dp": "87.46666667"
+      },
+      "ICL5": {
+        "numerator": "457",
+        "denominator": "500",
+        "pct": 91.4,
+        "pct_8dp": "91.40000000"
+      },
+      "ReDial@10": {
+        "numerator": "459999999999999999",
+        "denominator": "2000000000000000000",
+        "pct": 23.0,
+        "pct_8dp": "23.00000000"
+      },
+      "TTL": {
+        "numerator": "2287999999999999999",
+        "denominator": "4000000000000000000",
+        "pct": 57.2,
+        "pct_8dp": "57.20000000"
+      },
+      "LRU": {
+        "numerator": "906598202555531521463",
+        "denominator": "1420000000000000000000",
+        "pct": 63.84,
+        "pct_8dp": "63.84494384"
+      },
+      "CR": {
+        "numerator": "101",
+        "denominator": "200",
+        "pct": 50.5,
+        "pct_8dp": "50.50000000"
+      }
+    },
+    "recommendation_cutoff_sensitivity": {
+      "ReDial@5": {
+        "numerator": "56333333333333333",
+        "denominator": "400000000000000000",
+        "pct": 14.08,
+        "pct_8dp": "14.08333333"
+      },
+      "TTL_with_ReDial@5": {
+        "numerator": "421933333333333333",
+        "denominator": "800000000000000000",
+        "pct": 52.74,
+        "pct_8dp": "52.74166667"
+      },
+      "four_paper_groups_with_ReDial@5": {
+        "numerator": "5421984803833297281307",
+        "denominator": "8520000000000000000000",
+        "pct": 63.64,
+        "pct_8dp": "63.63831929"
+      },
+      "scope": "Only the recommendation cutoff changes. The original judgments and other task metrics are held fixed."
+    }
+  }
+}
