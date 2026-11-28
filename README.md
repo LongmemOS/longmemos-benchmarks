@@ -5,6 +5,7 @@
 [![Memory](https://img.shields.io/badge/Idle%20RAM-~75%20MB%20(195%20MB%20%40%2010M)-informational)](#architecture-summary)
 [![Code License](https://img.shields.io/badge/Code-Apache--2.0-lightgrey)](./LICENSE-CODE)
 [![Data License](https://img.shields.io/badge/Audit%20Data-CC--BY--4.0-lightgrey)](./LICENSE-DATA)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24623205.svg)](https://doi.org/10.5281/zenodo.24623205)
 
 **English** | [简体中文](./README_ZH.md) | [UAMP Open Protocol](https://github.com/LongmemOS/uamp-spec) | [Request Black-Box Blind Eval](./VERIFICATION_REQUEST.md)
 
@@ -119,6 +120,16 @@ We explicitly disclose three empirical weaknesses of the frozen `6fe5dc92` kerne
 * **Sanitized Evaluation Logs & Reports:** [CC-BY-4.0](./LICENSE-DATA) (see [`NOTICE`](./NOTICE) for upstream benchmark copyright attributions)
 
 ```bibtex
+@misc{wang2026longmemos_report,
+  author    = {Wang, Yi},
+  title     = {{LongMemOS: Zero-LLM-Write Deterministic Long-Term Memory for Enterprise AI Agents}},
+  year      = {2026},
+  month     = nov,
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24623205},
+  url       = {https://doi.org/10.5281/zenodo.24623205}
+}
+
 @misc{longmemos2026benchmarks,
   title  = {LongMemOS: Deterministic Zero-Write-Tax Long-Term Memory Evaluated Across 10,957 Public Benchmark Questions},
   author = {Wang, Yi (Derek) and Fidwell Technology},
