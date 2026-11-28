@@ -1,5 +1,7 @@
 # LongMemOS Public Benchmark Audit Kit (5 Benchmarks · 6 Splits · 10,957 Questions)
 
+**English** | [日本語](README.ja.md)
+
 [![Verification](https://img.shields.io/badge/Offline%20Audit-10%2C957%20Records%20Verified-brightgreen)](#quick-offline-verification)
 [![Ingestion](https://img.shields.io/badge/Write--Time%20LLM-0%20Calls%20(%240)-blue)](#architecture-summary)
 [![Memory](https://img.shields.io/badge/Idle%20RAM-~75%20MB%20(195%20MB%20%40%2010M)-informational)](#architecture-summary)
