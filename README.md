@@ -93,7 +93,7 @@ Before public release, all 19 audit files passed independent double-party securi
 
 ## Known Limitations (Transparent Disclosure)
 
-We explicitly disclose three empirical weaknesses of the frozen `6fe5dc92` kernel currently targeted for our upcoming v2.1 deterministic release:
+We explicitly disclose three empirical weaknesses of the frozen `6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba` kernel currently targeted for our upcoming v2.1 deterministic release:
 
 1. **Adversarial Abstention (`LoCoMo Cat 5: 65.02%`):** Over-answering under high-similarity distractors when ground-truth evidence is absent.
 2. **Multi-Hop Conflict Resolution (`MAB CR-MH: 10.00%`):** While surpassing the original 22-system ceiling (`<=7%`), single-turn deterministic retrieval still leaves substantial headroom on cascading multi-hop state updates.
@@ -101,17 +101,27 @@ We explicitly disclose three empirical weaknesses of the frozen `6fe5dc92` kerne
 
 ---
 
-## FAQ & Comparability Notes
+## Methodology, Boundaries & Verification FAQ
 
-* **Q1: Why are there multiple MemoryAgentBench summary numbers (`75.92%`, `66.96%`, `64.75%`, `63.64%`)?**
-  Because different papers aggregate the 14 canonical sources differently. We publish all five standard formulas side-by-side. For direct Table-1 comparison against multi-turn agentic systems such as Infini Memory-A (`64.70%`), we explicitly cite our **Strict Aligned R@5 (`63.6383%`)** and never claim to exceed Infini under that metric.
-* **Q2: Does PersonaMem-v2 strip all `role=system` profile headers?**
-  Yes. All 200 `role=system` user-profile headers were stripped prior to ingestion following the official PersonaMem-v2 RAG protocol.
-* **Q3: Were there any interruptions during the 7,071-question Run 1 + Run 2 campaign?**
-  Three transient 0-byte upstream network drops occurred across 59,197 total ledger records (1 in Run 1, 2 in Run 2). Each was handled via append-only operator retry authorization with full physical trace retention, zero altered historical rows, zero `length` truncations, and 100% SHA-256 ledger continuity. Total Stage-J GPT-4o judge cost across all 7,071 questions was `USD 27.6100`.
-* **Q4: How can benchmark maintainers verify LongMemOS on private/unseen test sets?**
-  Submit a request via [`VERIFICATION_REQUEST.md`](./VERIFICATION_REQUEST.md) to receive a 72-hour sandboxed UAMP API key against the live frozen binary.
-
+* **Q1: What are the complete cryptographic verification digests (no truncated hashes)?**
+  * Frozen evaluation kernel binary (`mb-server`) full 64-char SHA-256: `6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba`
+  * Audited manifest (`public-audit-kit/SHA256SUMS.txt`) full 64-char SHA-256: `faa2b703d59569971b297b7f49b1950cc6066922f728cd05425d11c05c59cb1f` (covers all 19 untouched release-seal files in `public-audit-kit/`).
+* **Q2: Context injection volume, Top-K policy, and Reranker disclosure**
+  * All 5 benchmarks (6 splits, 10,957 questions) executed against the exact same frozen binary (`6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba`) and unified default retrieval path — **zero per-benchmark hyperparameter branches, zero LLM-based rerankers, and zero external neural rerankers**.
+  * Because the public sanitized JSONL files (`public-audit-kit/*/predictions_and_judgments.sanitized.jsonl`) store `item_id`, `prediction`, and judge fields without raw retrieved prompt contexts or per-query Top-K metadata, exact per-benchmark average injected tokens and Top-K distribution cannot be recomputed from the public package alone: **`Context-token distribution ledger pending extraction from archived run logs`**.
+* **Q3: Strict metric boundaries & non-exaggeration disclosures**
+  * **First-Party & Preprint Status:** This repository is a **First-Party Public Audit Kit** (independently offline-recomputable via `verify_public_kit.py`, **not** a third-party audit). The accompanying technical report is published as a Zenodo permanent DOI preprint (`10.5281/zenodo.24623205`, not yet peer-reviewed; arXiv `cs.AI` endorsement in progress).
+  * **LoCoMo 3-Way Split Reporting:** We explicitly distinguish **Categories 1–4 standard (`92.86%`, `1,430/1,540`, aligned with 4-category industry convention)**, **Category 5 adversarial abstention (`65.02%`, `290/446`, disclosed weakness)**, and the **Full 5-Category total (`86.61%`, `1,720/1,986`)**.
+  * **MemoryAgentBench Strict Alignment & Pairwise Test:** Different papers aggregate the 14 canonical sources differently, so we publish all 5 standard formulas side-by-side. Under strict Table-1 R@5 alignment (`63.6383%` / `63.64%`) against 7-turn `gpt-5-mini` agentic Infini Memory-A (`64.70%`), **we do not claim to exceed Infini** — this is reported strictly as a **System-Level** comparison, alongside our matched-input paired experiment across 225 questions (**`AB-225`**).
+  * **BEAM Stress Memory vs. Typical Idle RAM:** **BEAM 1M (`73.86%`)** and **BEAM 10M (`62.00%`, stress-test peak RSS `~195 MB`)** represent extreme multi-million-token stress workloads and are physically distinct from typical desktop/edge idle resident RAM (`~75 MB`, `47.1 MiB` observed floor).
+  * **LongMemEval-M Ingestion & Retrieval:** Conversations are ingested turn-by-turn into local deterministic storage followed by single-turn deterministic retrieval — **not** by stuffing 1.5M tokens into a single full-context prompt.
+  * **PersonaMem-v2 Pre-Processing & Campaign Trace:** All 200 `role=system` user-profile headers were stripped prior to ingestion per official PersonaMem-v2 protocol. Across 59,197 ledger records in the 7,071-question Run 1 + Run 2 campaign, 3 transient 0-byte upstream network drops (1 in Run 1, 2 in Run 2) were handled via append-only operator retry authorization with full trace retention, zero altered historical rows, and total Stage-J GPT-4o judge cost `USD 27.6100`.
+* **Q4: How does Zero-LLM-Write perform memory management and compliant deletion (`ask_to_forget`)?**
+  * **Zero-LLM-Write != Zero Memory Operations:** Ingestion writes to an append-only immutable truth ledger where state updates and conflicts are resolved via deterministic `supersedes` version chains, absolute temporal anchoring, and an in-process embedded lightweight graph index (with optional asynchronous consolidation) — rather than dumping raw chat history into a Reader LLM to guess.
+  * **Compliant Physical Deletion (`ask_to_forget`):** Enterprise deployments enforce irreversible physical deletion via **scope-level Sub-DEK Crypto-Shredding + instant hot in-memory index eviction** — once the scope Sub-DEK is shredded, underlying ciphertext can never be decrypted or recalled.
+* **Q5: Commercial closed-source boundary & 72-hour black-box blind evaluation**
+  * The core retrieval binary is commercial closed-source software; **we do not provide source-level reproducible builds or direct raw binary downloads**.
+  * Third-party evaluators, academic reviewers, and enterprise teams can request a **72-hour isolated black-box blind evaluation gateway** API key (`eval@longmemos.com` + [UAMP Specification v0.2.0](https://github.com/LongmemOS/uamp-spec), see [`VERIFICATION_REQUEST.md`](./VERIFICATION_REQUEST.md)) to test private unseen datasets directly against the frozen binary (`6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba`), or schedule an NDA air-gapped on-site blind evaluation.
 ---
 
 ## License & Citation
