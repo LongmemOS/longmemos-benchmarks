@@ -23,7 +23,7 @@ You may also re-run your own LLM judge against any `predictions_and_judgments.sa
 * Enterprise engineering & security due-diligence teams
 
 **What You Receive:**
-* A dedicated, tenant-isolated HTTPS endpoint conforming strictly to the open **[UAMP v0.1 Specification](https://github.com/LongmemOS/uamp-spec)** (backed directly by the live frozen `mb-server` binary `6fe5dc92...`)
+* A dedicated, tenant-isolated HTTPS endpoint conforming strictly to the open **[UAMP v0.1 Specification](https://github.com/LongmemOS/uamp-spec)** (backed directly by the live frozen `mb-server` binary `6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba`)
 * A **72-hour time-limited, quota-scoped API key** (default on-demand deployment in an isolated Tokyo cloud sandbox; ephemeral tenant data is automatically purged upon TTL expiry)
 * Verifiable UTF-8 byte-span provenance and SHA-256 evidence receipts on every recall response
 
