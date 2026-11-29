@@ -1,12 +1,13 @@
 # LongMemOS 五大国际权威基准公开审计包（5 榜 · 6 集合 · 10,957 题）
 
 [![离线复算](https://img.shields.io/badge/离线复算-10%2C957%20题全量验真-brightgreen)](#快速离线一键复算零第三方依赖)
-[![零写入费](https://img.shields.io/badge/写入期%20LLM-0%20次调用%20(￥0)-blue)](#架构概要与双层透明验真体系)
-[![极致内存](https://img.shields.io/badge/常驻内存-~75%20MB%20(千万字峰值%20195%20MB)-informational)](#架构概要与双层透明验真体系)
+[![零写入费](https://img.shields.io/badge/写入期%20LLM-0%20次调用%20%28￥0%29-blue)](#架构概要与双层透明验真体系)
+[![极致内存](https://img.shields.io/badge/常驻内存-~75%20MB%20%28千万字峰值%20195%20MB%29-informational)](#架构概要与双层透明验真体系)
 [![代码许可](https://img.shields.io/badge/代码许可-Apache--2.0-lightgrey)](./LICENSE-CODE)
 [![数据许可](https://img.shields.io/badge/审计数据-CC--BY--4.0-lightgrey)](./LICENSE-DATA)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24623205.svg)](https://doi.org/10.5281/zenodo.24623205)
 
-[English](./README.md) | **简体中文** | [UAMP 开放记忆协议规范](https://github.com/LongmemOS/uamp-spec) | [申请第三方黑盒盲测复验](./VERIFICATION_REQUEST.md)
+[English](./README.md) | **简体中文** | [日本語](./README.ja.md) | [UAMP 开放记忆协议规范](https://github.com/LongmemOS/uamp-spec) | [技术报告 (Zenodo DOI)](https://doi.org/10.5281/zenodo.24623205) | [申请第三方黑盒盲测复验](./VERIFICATION_REQUEST.md)
 
 本仓库公开发布 **LongMemOS** 在**五大国际权威长程记忆基准（六大完整官方集合，累计 10,957 题）**上的逐题脱敏预测、裁判打分与不可变运行锁文件。全部 6 个集合均在同一枚冻结的单二进制 Rust 确定性内核（`mb-server`，SHA-256：`6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba`）上直跑完成：**写入阶段 0 次大模型调用、0 次学习型 Embedding、零单榜特调**。
 
@@ -78,3 +79,22 @@ Verified 10957 records and all package digests.
 
 * **脚本与协议规范**：[Apache-2.0](./LICENSE-CODE)
 * **脱敏评测数据与报告**：[CC-BY-4.0](./LICENSE-DATA)（上游题库版权归属详见 [`NOTICE`](./NOTICE)）
+
+```bibtex
+@misc{wang2026longmemos_report,
+  author    = {Wang, Yi},
+  title     = {{LongMemOS: Zero-LLM-Write Deterministic Long-Term Memory for Enterprise AI Agents}},
+  year      = {2026},
+  month     = nov,
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24623205},
+  url       = {https://doi.org/10.5281/zenodo.24623205}
+}
+
+@misc{longmemos2026benchmarks,
+  title  = {LongMemOS: Deterministic Zero-Write-Tax Long-Term Memory Evaluated Across 10,957 Public Benchmark Questions},
+  author = {Wang, Yi (Derek) and Fidwell Technology},
+  year   = {2026},
+  url    = {https://github.com/LongmemOS/longmemos-benchmarks}
+}
+```

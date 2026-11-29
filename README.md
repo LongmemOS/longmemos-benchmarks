@@ -1,15 +1,13 @@
 # LongMemOS Public Benchmark Audit Kit (5 Benchmarks · 6 Splits · 10,957 Questions)
 
-**English** | [日本語](README.ja.md)
-
-[![Verification](https://img.shields.io/badge/Offline%20Audit-10%2C957%20Records%20Verified-brightgreen)](#quick-offline-verification)
-[![Ingestion](https://img.shields.io/badge/Write--Time%20LLM-0%20Calls%20(%240)-blue)](#architecture-summary)
-[![Memory](https://img.shields.io/badge/Idle%20RAM-~75%20MB%20(195%20MB%20%40%2010M)-informational)](#architecture-summary)
+[![Verification](https://img.shields.io/badge/Offline%20Audit-10%2C957%20Records%20Verified-brightgreen)](#quick-offline-verification-zero-external-dependencies)
+[![Ingestion](https://img.shields.io/badge/Write--Time%20LLM-0%20Calls%20%28%240%29-blue)](#architecture-summary--two-layer-open-verification-model)
+[![Memory](https://img.shields.io/badge/Idle%20RAM-~75%20MB%20%28195%20MB%20%40%2010M%29-informational)](#architecture-summary--two-layer-open-verification-model)
 [![Code License](https://img.shields.io/badge/Code-Apache--2.0-lightgrey)](./LICENSE-CODE)
 [![Data License](https://img.shields.io/badge/Audit%20Data-CC--BY--4.0-lightgrey)](./LICENSE-DATA)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24623205.svg)](https://doi.org/10.5281/zenodo.24623205)
 
-**English** | [简体中文](./README_ZH.md) | [UAMP Open Protocol](https://github.com/LongmemOS/uamp-spec) | [Request Black-Box Blind Eval](./VERIFICATION_REQUEST.md)
+**English** | [简体中文](./README_ZH.md) | [日本語](./README.ja.md) | [UAMP Open Protocol](https://github.com/LongmemOS/uamp-spec) | [Technical Report (DOI)](https://doi.org/10.5281/zenodo.24623205) | [Request Black-Box Blind Eval](./VERIFICATION_REQUEST.md)
 
 This repository publishes the complete, sanitized, per-question prediction and judgment artifacts for **LongMemOS** across **five major public long-term memory benchmarks (six splits, 10,957 total questions)** evaluated on a single frozen, deterministic Rust kernel (`mb-server`, SHA-256: `6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba`) with **zero write-time LLM calls**, **zero learned embeddings during ingestion**, and **zero per-benchmark tuning**.
 
