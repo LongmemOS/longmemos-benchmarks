@@ -9,6 +9,8 @@
 
 **English** | [简体中文](./README_ZH.md) | [日本語](./README.ja.md) | [UAMP Open Protocol](https://github.com/LongmemOS/uamp-spec) | [Technical Report (DOI)](https://doi.org/10.5281/zenodo.24623205) | [Request Black-Box Blind Eval](./VERIFICATION_REQUEST.md)
 
+> **72-Hour Black-Box Blind Eval Walkthrough (10-Question Protocol Fixture):** [English Guide](https://github.com/LongmemOS/uamp-spec/blob/main/docs/EVAL_72H_GUIDE.md) | [简体中文实操指南](https://github.com/LongmemOS/uamp-spec/blob/main/docs/EVAL_72H_GUIDE.zh-CN.md)
+
 This repository publishes the complete, sanitized, per-question prediction and judgment artifacts for **LongMemOS** across **five major public long-term memory benchmarks (six splits, 10,957 total questions)** evaluated on a single frozen, deterministic Rust kernel (`mb-server`, SHA-256: `6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba`) with **zero write-time LLM calls**, **zero learned embeddings during ingestion**, and **zero per-benchmark tuning**.
 
 > **Package Integrity Guarantee:** The [`public-audit-kit/`](./public-audit-kit/) subdirectory is preserved bit-for-bit untouched from the double-audited release seal (`SHA256SUMS.txt` digest: `faa2b703d59569971b297b7f49b1950cc6066922f728cd05425d11c05c59cb1f`; tarball SHA-256: `3b4f04f7713e4af4c982f04935d75924f6e402b8af804fee3065abba6c64dcd5`).
