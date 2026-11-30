@@ -1,5 +1,7 @@
 # Black-Box Blind Evaluation & Third-Party Verification Request
 
+> **Languages:** English (this file) | [日本語版申請ガイド](./VERIFICATION_REQUEST.ja.md)
+
 To uphold strict reproducibility while protecting LongMemOS's commercial closed-source Rust kernel (`mb-server`), we provide **three tiers of independent verification**:
 
 ## Tier 1: Immediate Offline Audit (No Approval Required)
@@ -26,7 +28,7 @@ You may also re-run your own LLM judge against any `predictions_and_judgments.sa
 * A dedicated, tenant-isolated HTTPS endpoint conforming strictly to the open **[UAMP v0.1 Specification](https://github.com/LongmemOS/uamp-spec)** (backed directly by the live frozen `mb-server` binary `6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba`)
 * A **72-hour time-limited, quota-scoped API key** (default on-demand deployment in an isolated Tokyo cloud sandbox; ephemeral tenant data is automatically purged upon TTL expiry)
 * Verifiable UTF-8 byte-span provenance and SHA-256 evidence receipts on every recall response
-* Step-by-step runnable 10-question protocol walkthrough & self-contained fixture (supports `--fixture <path>`): [72-Hour Black-Box Eval Guide (EN)](https://github.com/LongmemOS/uamp-spec/blob/main/docs/EVAL_72H_GUIDE.md) | [简体中文实操指南](https://github.com/LongmemOS/uamp-spec/blob/main/docs/EVAL_72H_GUIDE.zh-CN.md)
+* Step-by-step runnable 10-question protocol walkthrough & self-contained fixture (supports `--fixture <path>`): [72-Hour Black-Box Eval Guide (EN)](https://github.com/LongmemOS/uamp-spec/blob/main/docs/EVAL_72H_GUIDE.md) | [日本語ガイド](https://github.com/LongmemOS/uamp-spec/blob/main/docs/EVAL_72H_GUIDE.ja.md) | [简体中文实操指南](https://github.com/LongmemOS/uamp-spec/blob/main/docs/EVAL_72H_GUIDE.zh-CN.md)
 
 **How to Request Access:**
 Send an email to **`eval@longmemos.com`** (or submit via `https://longmemos.com/#inquiryForm`) with the subject `[LongMemOS Blind Eval Request] <Organization / Leaderboard>` including:
