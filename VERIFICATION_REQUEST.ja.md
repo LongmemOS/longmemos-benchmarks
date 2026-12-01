@@ -30,6 +30,7 @@ python3 -I verify_public_kit.py
 * すべての検索応答（recall）に付与される UTF-8 バイト範囲プロベナンスおよび二重 SHA-256 検証レシート
 * 自己完結型 10問プロトコル検証フィクスチャ対応のステップ別実機手順（独自データセット用 `--fixture <path>` オプション対応）：
   * [72時間隔離ブラックボックス評価ガイド（日本語）](https://github.com/LongmemOS/uamp-spec/blob/main/docs/EVAL_72H_GUIDE.ja.md) | [English Guide](https://github.com/LongmemOS/uamp-spec/blob/main/docs/EVAL_72H_GUIDE.md) | [简体中文实操指南](https://github.com/LongmemOS/uamp-spec/blob/main/docs/EVAL_72H_GUIDE.zh-CN.md)
+* **データ送信先と機密 `--fixture` に関するご注意：** 検証者の LLM API キー（`READER_API_KEY` / `JUDGE_API_KEY`）、生成回答、参照正解、および判定スコアは `eval.longmemos.com` へ一切送信されません。エンドツーエンド実行時は次の 3 つの送信先へ通信します：**（1）Stage-S**（`eval.longmemos.com` 東京ゲートウェイ：投入対話ターン・検索クエリ・verify ハッシュ）、**（2）Stage-A**（`READER_BASE_URL`：設問＋最大 20 件の検索結果抜粋と根拠 ID）、**（3）Stage-J**（`JUDGE_BASE_URL`：設問・生成回答・回答可能設問の参照正解）。既定の Reader / Judge エンドポイントは環境変数で自社準拠エンドポイントやローカルモデルへ切替可能です。既定ウォークスルーは合成サンプル `Project Horizon` を使用します。`--fixture <path>` で社内データ・機密データを投入される場合は、上記 3 つの送信先のコンプライアンスを事前にご確認いただくか、`eval@longmemos.com` より **Tier 3 の NDA オフライン完全閉域（エアギャップ）バイナリ検証環境** をご申請ください。
 
 **申請方法（日本語での申請・やり取りに対応）：**
 件名を `[LongMemOS Blind Eval Request] <組織名 / プロジェクト名>` とし、**`eval@longmemos.com`** 宛てにメールをお送りいただくか（または `https://longmemos.com/#inquiryForm` よりご送信）、以下の 4 項目をご連絡ください：
