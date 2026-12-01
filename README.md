@@ -75,7 +75,7 @@ You can also independently re-score any benchmark subset by feeding the `predict
 
 ## Architecture Summary & Two-Layer Open Verification Model
 
-* **Deterministic, Zero-Write-Tax Kernel:** Single-binary Rust engine (`mb-server`) backed by an immutable SQLite truth store and an in-process embedded Kuzu graph index (zero external vector database, zero external sidecar runtimes). Ingestion performs **0 LLM calls and 0 learned embedding calls** (`$0` write-time model cost), anchoring every record to immutable UTF-8 byte offsets with dual SHA-256 verification and deterministic `supersedes` version chains.
+* **Deterministic, Zero-Write-Tax Kernel:** Single-binary Rust engine (**LongMemOS Core**) backed by an immutable SQLite truth store and an in-process embedded lightweight graph index (zero external vector database, zero external sidecar runtimes). Ingestion performs **0 LLM calls and 0 learned embedding calls** (`$0` write-time model cost), anchoring every record to immutable UTF-8 byte offsets with dual SHA-256 verification and deterministic `supersedes` version chains.
 * **Physical Footprint:** `~75 MB` typical resident RAM (`47.1 MiB` observed floor), `0.167 s` cold start, and `~195 MB` peak RAM at 10M-token BEAM scale.
 * **Commercial Boundary & Reproducibility:** `mb-server` is commercial closed-source software. To guarantee rigorous scientific verifiability without exposing proprietary retrieval weights, ranking formulas, or private prompts, we operate a **two-layer verification model**:
   1. **Public Audit Kit (This Repository):** Complete per-question outputs, judge scores, run locks, and zero-dependency offline recomputation scripts across all 10,957 questions.
