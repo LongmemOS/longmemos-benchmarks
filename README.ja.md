@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24623205.svg)](https://doi.org/10.5281/zenodo.24623205)
 
-[English](./README.md) | [简体中文](./README_ZH.md) | **日本語** | [UAMP Open Protocol](https://github.com/LongmemOS/uamp-spec) | [Technical Report (DOI)](https://doi.org/10.5281/zenodo.24623205) | [Request Black-Box Blind Eval](./VERIFICATION_REQUEST.md)
+[English](./README.md) | [简体中文](./README_ZH.md) | **日本語** | [UAMP v0.2.0 Open Protocol](https://github.com/LongmemOS/uamp-spec/releases/tag/v0.2.0) | [Technical Report (DOI)](https://doi.org/10.5281/zenodo.24623205) | [公式サイト (JA)](https://longmemos.com/ja) | [Request Black-Box Blind Eval](./VERIFICATION_REQUEST.md)
 
 本リポジトリは、AI エージェント向け決定論的長期記憶 OS **LongMemOS** の公開ベンチマーク監査パッケージ（`public-audit-kit`）を収録しています。
 
@@ -16,7 +16,7 @@
 | 書き込み時の LLM 呼び出し | **0 回**（要約生成を行わず、原文レコードを決定論的に保存） |
 | 常駐メモリ消費量 | 約 **75 MB**（社内検証環境での観測値） |
 | 証跡・改ざん検知 | レコード単位の **SHA-256 プロベナンス（来歴証明）** |
-| オープン仕様 | **UAMP v0.2**（Universal Agent Memory Protocol）準拠 |
+| オープン仕様 | [**UAMP v0.2.0**](https://github.com/LongmemOS/uamp-spec/releases/tag/v0.2.0)（Universal Auditable Memory Protocol）準拠 |
 
 ## 公開ベンチマーク検証サマリー
 
@@ -49,7 +49,8 @@ Verified 10957 records and all package digests.
 
 ## 関連リンク
 
-- **公式サイト・アーキテクチャドキュメント**: https://longmemos.com
+- **公式サイト（日本語）・アーキテクチャドキュメント**: https://longmemos.com/ja
+- **UAMP v0.2.0 仕様・SDK**: https://github.com/LongmemOS/uamp-spec （Release: https://github.com/LongmemOS/uamp-spec/releases/tag/v0.2.0 ）
 - **Hugging Face データセット**: https://huggingface.co/datasets/LongmemOS/longmemos-benchmarks
 - **X 公式アカウント（技術アップデート）**: https://x.com/LongMemOS_AI
 - **技術レポート (Zenodo DOI)**: https://doi.org/10.5281/zenodo.24623205
