@@ -7,7 +7,7 @@
 [![Data License](https://img.shields.io/badge/Audit%20Data-CC--BY--4.0-lightgrey)](./LICENSE-DATA)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24623205.svg)](https://doi.org/10.5281/zenodo.24623205)
 
-**English** | [简体中文](./README_ZH.md) | [日本語](./README.ja.md) | [UAMP Open Protocol](https://github.com/LongmemOS/uamp-spec) | [Technical Report (DOI)](https://doi.org/10.5281/zenodo.24623205) | [Request Black-Box Blind Eval](./VERIFICATION_REQUEST.md) ([日本語申請](./VERIFICATION_REQUEST.ja.md))
+**English** | [简体中文](./README_ZH.md) | [日本語](./README.ja.md) | [30s Live Sandbox](https://sandbox.longmemos.com) | [UAMP Open Protocol](https://github.com/LongmemOS/uamp-spec) | [Technical Report (DOI)](https://doi.org/10.5281/zenodo.24623205) | [Request Black-Box Blind Eval](./VERIFICATION_REQUEST.md) ([日本語申請](./VERIFICATION_REQUEST.ja.md))
 
 > **72-Hour Black-Box Blind Eval Walkthrough (10-Question Protocol Fixture):** [English Guide](https://github.com/LongmemOS/uamp-spec/blob/main/docs/EVAL_72H_GUIDE.md) | [日本語ガイド](https://github.com/LongmemOS/uamp-spec/blob/main/docs/EVAL_72H_GUIDE.ja.md) | [简体中文实操指南](https://github.com/LongmemOS/uamp-spec/blob/main/docs/EVAL_72H_GUIDE.zh-CN.md) · **Request 72h Key:** [EN](./VERIFICATION_REQUEST.md) | [日本語](./VERIFICATION_REQUEST.ja.md)
 
@@ -70,6 +70,64 @@ Verified 10957 records and all package digests.
 ```
 
 You can also independently re-score any benchmark subset by feeding the `predictions_and_judgments.sanitized.jsonl` files into your own official judge script.
+
+---
+
+## 30-Second Live Sandbox (https://sandbox.longmemos.com)
+
+Test **LongMemOS sandbox core (zero write-time generative LLM, zero embedded models; commercial engine closed-source)** over **UAMP v0.2.0** in 30 seconds without any sales call or NDA:
+
+1. Open <https://sandbox.longmemos.com>, pass **Cloudflare Turnstile**, and sign in with **GitHub OAuth** (`read:user` only, account age >= 7 days) to receive a one-time API key locked to `org:sandbox/user:<uid>` (`2 QPS`, max concurrency `2`, `300 req/day`, `top_k <= 10`, `8 KiB` max payload, `1,000 events / 10 MiB` cap, `14-day` inactivity shred, `0` artificial sleep; inspect usage via `GET /v2/usage`).
+2. Run an immediate `ingest` -> `recall` smoke test via `curl`:
+
+```bash
+export LMOS_SANDBOX_KEY="<YOUR_SANDBOX_KEY>"
+export LMOS_SCOPE="org:sandbox/user:<UID>"
+
+curl -sS -X POST "https://sandbox.longmemos.com/v2/memories/ingest" \
+  -H "Authorization: Bearer $LMOS_SANDBOX_KEY" \
+  -H "Content-Type: application/json" \
+  -H "X-LMOS-Consistency: strong" \
+  -H "Idempotency-Key: quickstart-turn-001" \
+  -d "{\"write_scope\":\"$LMOS_SCOPE\",\"classification\":\"internal\",\"raw_payload\":\"Policy v2: Maintenance window moved to Sunday 03:00 UTC.\"}"
+
+curl -sS -X POST "https://sandbox.longmemos.com/v2/memories/recall" \
+  -H "Authorization: Bearer $LMOS_SANDBOX_KEY" \
+  -H "Content-Type: application/json" \
+  -d "{\"query\":\"maintenance window\",\"read_scopes\":[\"$LMOS_SCOPE\"],\"top_k\":5}"
+```
+
+3. Run end-to-end **write -> recall -> UTF-8 SHA-256 verification** using zero-dependency Python 3 stdlib only:
+
+```python
+import hashlib, json, os, urllib.request
+
+BASE = "https://sandbox.longmemos.com"
+KEY = os.environ["LMOS_SANDBOX_KEY"]
+SCOPE = os.environ["LMOS_SCOPE"]
+TEXT = "Policy v2: Maintenance window moved to Sunday 03:00 UTC."
+
+def call(path, payload, extra_headers=None):
+    headers = {"Authorization": f"Bearer {KEY}", "Content-Type": "application/json", **(extra_headers or {})}
+    req = urllib.request.Request(f"{BASE}{path}", data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+ing = call("/v2/memories/ingest", {"write_scope": SCOPE, "classification": "internal", "raw_payload": TEXT},
+           {"X-LMOS-Consistency": "strong", "Idempotency-Key": "py-verify-001"})
+assert ing["payload_sha256"] == hashlib.sha256(TEXT.encode("utf-8")).hexdigest()
+
+rec = call("/v2/memories/recall", {"query": "maintenance window", "read_scopes": [SCOPE], "top_k": 5})
+item = rec["items"][0]
+ver = call("/v2/memories/verify", {
+    "event_id": item["event_id"],
+    "expected_sha256": item["sha256_digest"],
+    "utf8_byte_span": item["utf8_byte_span"],
+})
+assert ver["verified"] is True
+assert ver["recomputed_sha256"] == hashlib.sha256(ver["raw_span_text"].encode("utf-8")).hexdigest()
+print("VERIFIED:", item["event_id"], ver["recomputed_sha256"])
+```
 
 ---
 

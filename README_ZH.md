@@ -7,7 +7,7 @@
 [![数据许可](https://img.shields.io/badge/审计数据-CC--BY--4.0-lightgrey)](./LICENSE-DATA)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24623205.svg)](https://doi.org/10.5281/zenodo.24623205)
 
-[English](./README.md) | **简体中文** | [日本語](./README.ja.md) | [UAMP 开放记忆协议规范](https://github.com/LongmemOS/uamp-spec) | [技术报告 (Zenodo DOI)](https://doi.org/10.5281/zenodo.24623205) | [申请第三方黑盒盲测复验](./VERIFICATION_REQUEST.md)
+[English](./README.md) | **简体中文** | [日本語](./README.ja.md) | [30秒自助沙箱](https://sandbox.longmemos.com) | [UAMP 开放记忆协议规范](https://github.com/LongmemOS/uamp-spec) | [技术报告 (Zenodo DOI)](https://doi.org/10.5281/zenodo.24623205) | [申请第三方黑盒盲测复验](./VERIFICATION_REQUEST.md)
 
 本仓库公开发布 **LongMemOS** 在**五大国际权威长程记忆基准（六大完整官方集合，累计 10,957 题）**上的逐题脱敏预测、裁判打分与不可变运行锁文件。全部 6 个集合均在同一枚冻结的单二进制 Rust 确定性内核（`mb-server`，SHA-256：`6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba`）上直跑完成：**写入阶段 0 次大模型调用、0 次学习型 Embedding、零单榜特调**。
 
@@ -22,7 +22,7 @@
 | **LongMemEval-M** | 官方全量（150 万 Token） | 500 | **`92.40%`**（`462/500`） | **全量 150 万 Token 端到端公开可核验最高成绩**（领先 MemStrata `427/500` 达 +35 题，领先 Open Agentic Brain `415/500` 达 +47 题）。 |
 | **PersonaMem-v2** | 官方 128k 开放式全量（剥离全部 200 个 `role=system` 画像头） | 5,000 | 均分 **`75.9200%`**<br>通过率（`>=0.5`）**`80.3600%`**（`4,018/5,000`）<br>高分段（`>=0.9`）**`65.4200%`**（`3,271/5,000`） | **同口径公开可核验最高成绩**（作答：`deepseek-v4.1-flash-1017`；裁判：`gpt-4o-2024-08-06`；11 档 `0.0–1.0` 连续评分，严格满分 `1.0` 占 `35.1000%`、`0.9` 占 `30.3200%`，`0.5` 临界及格仅占 `4.8800%`）。正面领先 PreCoMem 128k（`67.84%`）`+8.08` 分、Reglos（`61.30%`）`+14.62` 分、阿里云百炼（`56.82%`）`+19.10` 分。**`96k+` 超远距 `76.10%` 零衰减**；偏好更新 `updated=True` **`80.27%`**（反超静态题 `+5.50` 分）；主动遗忘 `80.26%`。 |
 | **MemoryAgentBench** | 官方规范全集（14 子源 / 130 上下文） | 2,071 | 全量微平均 **`75.9210%`**（通过率 `76.24%`）<br>四能力按题加权 **`66.9565%`**<br>14 源等权 **`70.4529%`**<br>论文分组 R@10 **`64.7529%`**<br>**严对齐 R@5 `63.6383%`** | **单轮召回、0-LLM 写入标杆**。**严格口径披露**：在 `recsys_redial_full` 严对齐表 1 的 `Recall@5`（`14.0833%`）下，综合分为 `63.64%`（距写入重 LLM + 7 轮 Agentic 的 Infini Memory-A `64.70%` 差 `-1.06` 分，**不宣称同口径超过 Infini**），同时稳压 GPT-5-mini 全上下文（`60.6%`）与同模型全量 Raw-RAG（`53.41%`）。**单跳冲突消解 `CR-SH 91.00%`**（EM `90%`，达 Mem0 `18%` 的 5.1 倍，高于 GPT-4o `60%` 与 Infini `81%`）；**多跳冲突 `CR-MH 10.00%`**（突破原榜 22 套系统 `<=7%` 上限）；`AR 86.80%`、`TTL 71.86%`、`LRU 58.67%`（`detective_qa 94.37%`）。 |
-| **LongMemEval-S** | 官方全量 | 500 | **`95.40%`**（`477/500`） | **第一梯队并列领跑**（精确 McNemar 检验与 Loom/Synap 无统计显著差异；锁定 GPT-5 时反超 Loom 17 题；高于 Mem0 `467/452` 及 MemMachine 论文 `93.0%` / 第三方复测 `63.6%`）。 |
+| **LongMemEval-S** | 官方全量 | 500 | **`95.40%`**（`477/500`） | **头部梯队并列领跑**（精确 McNemar 检验与 Loom/Synap 无统计显著差异；锁定 GPT-5 时反超 Loom 17 题；高于 Mem0 `467/452` 及 MemMachine 论文 `93.0%` / 第三方复测 `63.6%`）。 |
 | **LoCoMo** | 常规四类（Cat 1–4）<br>（含 Cat 5 全量） | 1,540<br>（1,986） | 常规四类 **`92.86%`**（`1,430/1,540`）<br>五类全量 **`1,720/1,986`** | 常规四类净领先 Loom（`1,380/1,540`）50 题。**诚实短板披露**：Cat 5 对抗拒答为 `290/446 (65.02%)`，已列为 v2.1 重点优化项。 |
 | **BEAM** | 官方 1M–10M 千万字全量 | 900 | 总通过率 **`71.22%`**（`641/900`）<br>1M `73.86%` · 10M `62.00%`<br>10M 要点均分 **`57.13%`** | **千万字压测峰值内存仅 ~195 MB**。10M 要点均分高于 MemMachine（`51.90%`）与 Mem0（`43.33%`）。 |
 
@@ -55,11 +55,69 @@ Verified 10957 records and all package digests.
 
 ---
 
+## 30-Second Live Sandbox (https://sandbox.longmemos.com)
+
+无需商务沟通，30 秒即可基于 **UAMP v0.2.0** 实测 **LongMemOS sandbox core (zero write-time generative LLM, zero embedded models; commercial engine closed-source)**（商业闭源内核，非开源或社区版本）：
+
+1. 访问 <https://sandbox.longmemos.com>，通过 **Cloudflare Turnstile** 人机校验并使用 **GitHub OAuth** 登录（仅申请只读 `read:user`，账号须注册满 7 天），立即领取锁定作用域 `org:sandbox/user:<uid>` 的一次性体验 Key（硬配额：`2 QPS`、并发 `2`、`300 次/日`、`top_k <= 10`、单条上限 `8 KiB`、总量 `1,000 条 / 10 MiB`、14 天无活动自动 0 字节销毁、零人造延迟，可通过 `GET /v2/usage` 查询配额）。
+2. `curl` 写入与召回验证：
+
+```bash
+export LMOS_SANDBOX_KEY="<YOUR_SANDBOX_KEY>"
+export LMOS_SCOPE="org:sandbox/user:<UID>"
+
+curl -sS -X POST "https://sandbox.longmemos.com/v2/memories/ingest" \
+  -H "Authorization: Bearer $LMOS_SANDBOX_KEY" \
+  -H "Content-Type: application/json" \
+  -H "X-LMOS-Consistency: strong" \
+  -H "Idempotency-Key: quickstart-turn-001" \
+  -d "{\"write_scope\":\"$LMOS_SCOPE\",\"classification\":\"internal\",\"raw_payload\":\"Policy v2: Maintenance window moved to Sunday 03:00 UTC.\"}"
+
+curl -sS -X POST "https://sandbox.longmemos.com/v2/memories/recall" \
+  -H "Authorization: Bearer $LMOS_SANDBOX_KEY" \
+  -H "Content-Type: application/json" \
+  -d "{\"query\":\"maintenance window\",\"read_scopes\":[\"$LMOS_SCOPE\"],\"top_k\":5}"
+```
+
+3. 零第三方依赖标准 Python 3（写入 -> 召回 -> UTF-8 SHA-256 验真）：
+
+```python
+import hashlib, json, os, urllib.request
+
+BASE = "https://sandbox.longmemos.com"
+KEY = os.environ["LMOS_SANDBOX_KEY"]
+SCOPE = os.environ["LMOS_SCOPE"]
+TEXT = "Policy v2: Maintenance window moved to Sunday 03:00 UTC."
+
+def call(path, payload, extra_headers=None):
+    headers = {"Authorization": f"Bearer {KEY}", "Content-Type": "application/json", **(extra_headers or {})}
+    req = urllib.request.Request(f"{BASE}{path}", data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+ing = call("/v2/memories/ingest", {"write_scope": SCOPE, "classification": "internal", "raw_payload": TEXT},
+           {"X-LMOS-Consistency": "strong", "Idempotency-Key": "py-verify-001"})
+assert ing["payload_sha256"] == hashlib.sha256(TEXT.encode("utf-8")).hexdigest()
+
+rec = call("/v2/memories/recall", {"query": "maintenance window", "read_scopes": [SCOPE], "top_k": 5})
+item = rec["items"][0]
+ver = call("/v2/memories/verify", {
+    "event_id": item["event_id"],
+    "expected_sha256": item["sha256_digest"],
+    "utf8_byte_span": item["utf8_byte_span"],
+})
+assert ver["verified"] is True
+assert ver["recomputed_sha256"] == hashlib.sha256(ver["raw_span_text"].encode("utf-8")).hexdigest()
+print("VERIFIED:", item["event_id"], ver["recomputed_sha256"])
+```
+
+---
+
 ## 架构概要与双层透明验真体系
 
 * **单二进制 Rust 确定性内核（LongMemOS Core）**：不可变 SQLite 真值库 + 进程内嵌入式轻量图索引（零外挂向量库、零外部侧车进程）。写入阶段 **0 次 LLM 调用、0 次学习型 Embedding（写入模型费 ￥0）**，以 UTF-8 字节锚点、双重 SHA-256 校验与确定性 `supersedes` 版本替代链保障可审计性。
 * **物理水位**：普通 PC 常驻约 `75 MB`（实测最低 `47.1 MiB`）、`0.167 s` 冷启动、千万字压测峰值 `~195 MB`。
-* **商业闭源边界与双层验真**：核心内核 `mb-server` 为商业闭源软件；为在不泄露私有检索通道、融合权重与提示词的前提下确保学术与工程可复现性，我们提供双层验真机制：
+* **商业闭源边界与双层验真**：核心内核 `mb-server` 为商业闭源软件；为在不泄露商业内核内部实现的前提下确保学术与工程可复现性，我们提供双层验真机制：
   1. **本公开审计包**：全量逐题结果与零依赖离线一键复算脚本；
   2. **第三方黑盒盲测网关（`uamp-eval-gateway`）**：面向权威榜单维护方、学术审稿人与企业技术尽调团队，按 [UAMP 开放协议](https://github.com/LongmemOS/uamp-spec) 签发 72 小时限时限额沙箱 Key，直连冻结真机跑第三方盲测题集（详见 [`VERIFICATION_REQUEST.md`](./VERIFICATION_REQUEST.md)）。
 

@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24623205.svg)](https://doi.org/10.5281/zenodo.24623205)
 
-[English](./README.md) | [简体中文](./README_ZH.md) | **日本語** | [UAMP v0.2.0 Open Protocol](https://github.com/LongmemOS/uamp-spec/releases/tag/v0.2.0) | [Technical Report (DOI)](https://doi.org/10.5281/zenodo.24623205) | [公式サイト (JA)](https://longmemos.com/ja) | [Request Black-Box Blind Eval](./VERIFICATION_REQUEST.md)
+[English](./README.md) | [简体中文](./README_ZH.md) | **日本語** | [30秒サンドボックス](https://sandbox.longmemos.com) | [UAMP v0.2.0 Open Protocol](https://github.com/LongmemOS/uamp-spec/releases/tag/v0.2.0) | [Technical Report (DOI)](https://doi.org/10.5281/zenodo.24623205) | [公式サイト (JA)](https://longmemos.com/ja) | [Request Black-Box Blind Eval](./VERIFICATION_REQUEST.md)
 
 本リポジトリは、AI エージェント向け決定論的長期記憶 OS **LongMemOS** の公開ベンチマーク監査パッケージ（`public-audit-kit`）を収録しています。
 
@@ -46,6 +46,62 @@ Verified 10957 records and all package digests.
 1. `public-audit-kit` 内全 19 ファイルの SHA-256 ハッシュ整合性
 2. 全 10,957 件の監査レコードの構造整合性および欠損チェック
 3. 外部エンドポイントへの通信に依存しない完全ローカル再現性
+
+## 30-Second Live Sandbox (https://sandbox.longmemos.com)
+
+営業連絡なしで、**UAMP v0.2.0** 経由の **LongMemOS sandbox core (zero write-time generative LLM, zero embedded models; commercial engine closed-source)**（商用クローズドソースコアであり、オープンソース版やコミュニティ版ではありません）を 30 秒で実測できます。
+
+1. <https://sandbox.longmemos.com> で **Cloudflare Turnstile** と **GitHub OAuth**（`read:user` 権限のみ・作成後 7日以上のアカウント）を完了すると、単一テナント隔離スコープ `org:sandbox/user:<uid>` 固定キーが即時発行されます（`2 QPS`・同時実行 `2`・`300 req/日`・`top_k <= 10`・`8 KiB/件`・`1,000 件 / 10 MiB` 上限・14日間無活動で自動消去・人工スリープ `0`、`GET /v2/usage` で残量確認可能）。
+2. `curl` による書込・召回確認:
+
+```bash
+export LMOS_SANDBOX_KEY="<YOUR_SANDBOX_KEY>"
+export LMOS_SCOPE="org:sandbox/user:<UID>"
+
+curl -sS -X POST "https://sandbox.longmemos.com/v2/memories/ingest" \
+  -H "Authorization: Bearer $LMOS_SANDBOX_KEY" \
+  -H "Content-Type: application/json" \
+  -H "X-LMOS-Consistency: strong" \
+  -H "Idempotency-Key: quickstart-turn-001" \
+  -d "{\"write_scope\":\"$LMOS_SCOPE\",\"classification\":\"internal\",\"raw_payload\":\"Policy v2: Maintenance window moved to Sunday 03:00 UTC.\"}"
+
+curl -sS -X POST "https://sandbox.longmemos.com/v2/memories/recall" \
+  -H "Authorization: Bearer $LMOS_SANDBOX_KEY" \
+  -H "Content-Type: application/json" \
+  -d "{\"query\":\"maintenance window\",\"read_scopes\":[\"$LMOS_SCOPE\"],\"top_k\":5}"
+```
+
+3. 外部ライブラリ不要の標準 Python 3 のみで書込・召回・UTF-8 SHA-256 整合性検証:
+
+```python
+import hashlib, json, os, urllib.request
+
+BASE = "https://sandbox.longmemos.com"
+KEY = os.environ["LMOS_SANDBOX_KEY"]
+SCOPE = os.environ["LMOS_SCOPE"]
+TEXT = "Policy v2: Maintenance window moved to Sunday 03:00 UTC."
+
+def call(path, payload, extra_headers=None):
+    headers = {"Authorization": f"Bearer {KEY}", "Content-Type": "application/json", **(extra_headers or {})}
+    req = urllib.request.Request(f"{BASE}{path}", data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+ing = call("/v2/memories/ingest", {"write_scope": SCOPE, "classification": "internal", "raw_payload": TEXT},
+           {"X-LMOS-Consistency": "strong", "Idempotency-Key": "py-verify-001"})
+assert ing["payload_sha256"] == hashlib.sha256(TEXT.encode("utf-8")).hexdigest()
+
+rec = call("/v2/memories/recall", {"query": "maintenance window", "read_scopes": [SCOPE], "top_k": 5})
+item = rec["items"][0]
+ver = call("/v2/memories/verify", {
+    "event_id": item["event_id"],
+    "expected_sha256": item["sha256_digest"],
+    "utf8_byte_span": item["utf8_byte_span"],
+})
+assert ver["verified"] is True
+assert ver["recomputed_sha256"] == hashlib.sha256(ver["raw_span_text"].encode("utf-8")).hexdigest()
+print("VERIFIED:", item["event_id"], ver["recomputed_sha256"])
+```
 
 ## 関連リンク（シナリオ別）
 
