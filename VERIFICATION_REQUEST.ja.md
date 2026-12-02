@@ -33,7 +33,7 @@ python3 -I verify_public_kit.py
 * **データ送信先と機密 `--fixture` に関するご注意：** 検証者の LLM API キー（`READER_API_KEY` / `JUDGE_API_KEY`）、生成回答、参照正解、および判定スコアは `eval.longmemos.com` へ一切送信されません。エンドツーエンド実行時は次の 3 つの送信先へ通信します：**（1）Stage-S**（`eval.longmemos.com` 東京ゲートウェイ：投入対話ターン・検索クエリ・verify ハッシュ）、**（2）Stage-A**（`READER_BASE_URL`：設問＋最大 20 件の検索結果抜粋と根拠 ID）、**（3）Stage-J**（`JUDGE_BASE_URL`：設問・生成回答・回答可能設問の参照正解）。既定の Reader / Judge エンドポイントは環境変数で自社準拠エンドポイントやローカルモデルへ切替可能です。既定ウォークスルーは合成サンプル `Project Horizon` を使用します。`--fixture <path>` で社内データ・機密データを投入される場合は、上記 3 つの送信先のコンプライアンスを事前にご確認いただくか、`eval@longmemos.com` より **Tier 3 の NDA オフライン完全閉域（エアギャップ）バイナリ検証環境** をご申請ください。
 
 **申請方法（日本語での申請・やり取りに対応）：**
-件名を `[LongMemOS Blind Eval Request] <組織名 / プロジェクト名>` とし、**`eval@longmemos.com`** 宛てにメールをお送りいただくか（または `https://longmemos.com/#inquiryForm` よりご送信）、以下の 4 項目をご連絡ください：
+件名を `[LongMemOS Blind Eval Request] <組織名 / プロジェクト名>` とし、**`eval@longmemos.com`** 宛てにメールをお送りいただくか（または [https://longmemos.com/ja#inquiryForm](https://longmemos.com/ja#inquiryForm) よりご送信）、以下の 4 項目をご連絡ください：
 1. ご担当者様氏名、ご所属（法人・研究機関等）、公式ドメインメールアドレスまたは GitHub アカウント名
 2. 検証対象となるベンチマークまたは非公開評価データの規模感（想定セッション数・クエリ件数）
 3. ご希望の 72時間検証実施時間帯（UTC または JST 表記）
@@ -45,4 +45,4 @@ python3 -I verify_public_kit.py
 
 ## Tier 3：オンプレミス／閉域網（エアギャップ）エンタープライズ PoC（NDA 締結下）
 
-金融機関・医療機関・精密製造業・国内 SIer 等において、社内プライベート環境（Linux x86_64、Windows 11、または RK3588 ARM64 エッジノード）での完全閉域・オフライン実機検証が必要な場合は、**`eval@longmemos.com`** または `https://longmemos.com/#inquiryForm` までお問い合わせください。
+金融機関・医療機関・精密製造業・国内 SIer 等において、社内プライベート環境（Linux x86_64、Windows 11、または RK3588 ARM64 エッジノード）での完全閉域・オフライン実機検証が必要な場合は、**`eval@longmemos.com`** または [https://longmemos.com/ja#inquiryForm](https://longmemos.com/ja#inquiryForm) までお問い合わせください。
