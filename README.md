@@ -131,6 +131,14 @@ We explicitly disclose three empirical weaknesses of the frozen `6fe5dc92554adaa
   * Third-party evaluators, academic reviewers, and enterprise teams can request a **72-hour isolated black-box blind evaluation gateway** API key (`eval@longmemos.com` + [UAMP Specification v0.2.0](https://github.com/LongmemOS/uamp-spec), see [`VERIFICATION_REQUEST.md`](./VERIFICATION_REQUEST.md)) to test private unseen datasets directly against the frozen binary (`6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba`), or schedule an NDA air-gapped on-site blind evaluation.
 ---
 
+## Scenario-Routed References & Fixed Releases
+
+* **Pinned Audit Kit Release (`v2.0.5-audit-20261127`)**: https://github.com/LongmemOS/longmemos-benchmarks/releases/tag/v2.0.5-audit-20261127
+* **Pinned UAMP Open Protocol Release (`v0.2.0`)**: https://github.com/LongmemOS/uamp-spec/releases/tag/v0.2.0
+* **LoCoMo Cat 5 Abstention & Byte-Span Provenance (EN Technical Note)**: https://longmemos.com/adversarial-abstention-byte-span-provenance-agentic-memory-os-20261202
+* **Temporal Rule Audit & UTF-8 Byte-Offset Architecture (JA Documentation)**: https://longmemos.com/ja/rag-limits-temporal-rule-audit-longmemeval-2026 | https://longmemos.com/ja/byte-offset-sha256-evidence-chain-onprem-llm-memory-20261202
+* **Enterprise / Blind Evaluation Inquiries**: https://longmemos.com/#inquiryForm (JA: https://longmemos.com/ja#inquiryForm)
+
 ## License & Citation
 
 * **Scripts & Protocol Specifications:** [Apache License 2.0](./LICENSE-CODE)

@@ -47,13 +47,15 @@ Verified 10957 records and all package digests.
 2. 全 10,957 件の監査レコードの構造整合性および欠損チェック
 3. 外部エンドポイントへの通信に依存しない完全ローカル再現性
 
-## 関連リンク
+## 関連リンク（シナリオ別）
 
-- **公式サイト（日本語）・アーキテクチャドキュメント**: https://longmemos.com/ja
-- **UAMP v0.2.0 仕様・SDK**: https://github.com/LongmemOS/uamp-spec （Release: https://github.com/LongmemOS/uamp-spec/releases/tag/v0.2.0 ）
+- **規程改定・時系列監査と RAG 精度限界の実装解説（JA ランディングページ）**: https://longmemos.com/ja/rag-limits-temporal-rule-audit-longmemeval-2026
+- **UTF-8 バイトオフセット・SHA-256 整合性検証（JA ランディングページ）**: https://longmemos.com/ja/byte-offset-sha256-evidence-chain-onprem-llm-memory-20261202
+- **公開スコアの再計算キット 固定リリース (`v2.0.5-audit-20261127`)**: https://github.com/LongmemOS/longmemos-benchmarks/releases/tag/v2.0.5-audit-20261127
+- **UAMP v0.2.0 仕様・SDK 固定リリース**: https://github.com/LongmemOS/uamp-spec/releases/tag/v0.2.0
 - **Hugging Face データセット**: https://huggingface.co/datasets/LongmemOS/longmemos-benchmarks
-- **X 公式アカウント（技術アップデート）**: https://x.com/LongMemOS_AI
 - **技術レポート (Zenodo DOI)**: https://doi.org/10.5281/zenodo.24623205
+- **公式サイトトップ / PoC お問い合わせ (JA)**: https://longmemos.com/ja | [評価相談フォーム](https://longmemos.com/ja#inquiryForm)
 
 ## 引用 (Citation)
 

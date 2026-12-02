@@ -75,6 +75,14 @@ Verified 10957 records and all package digests.
 
 ---
 
+## 按场景分流文档与固定发布版本
+
+* **公开分数复算工具包 固定发布版本 (`v2.0.5-audit-20261127`)**: https://github.com/LongmemOS/longmemos-benchmarks/releases/tag/v2.0.5-audit-20261127
+* **UAMP v0.2.0 开放协议规范 固定发布版本**: https://github.com/LongmemOS/uamp-spec/releases/tag/v0.2.0
+* **英文基准复盘与对抗拒答拆解（EN 官网落地页）**: https://longmemos.com/adversarial-abstention-byte-span-provenance-agentic-memory-os-20261202
+* **日文规程改定与 UTF-8 字节偏移溯源（JA 官网落地页）**: https://longmemos.com/ja/rag-limits-temporal-rule-audit-longmemeval-2026 | https://longmemos.com/ja/byte-offset-sha256-evidence-chain-onprem-llm-memory-20261202
+* **独立主站入口**: https://longmemos.com （[JA](https://longmemos.com/ja)）｜ZeroOS 控制面: https://zeroosai.com
+
 ## 开源许可与引用
 
 * **脚本与协议规范**：[Apache-2.0](./LICENSE-CODE)
