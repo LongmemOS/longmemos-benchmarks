@@ -5,9 +5,10 @@
 [![Memory](https://img.shields.io/badge/Idle%20RAM-~75%20MB%20%28195%20MB%20%40%2010M%29-informational)](#architecture-summary--two-layer-open-verification-model)
 [![Code License](https://img.shields.io/badge/Code-Apache--2.0-lightgrey)](./LICENSE-CODE)
 [![Data License](https://img.shields.io/badge/Audit%20Data-CC--BY--4.0-lightgrey)](./LICENSE-DATA)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.04831-b31b1b.svg)](https://arxiv.org/abs/2612.04831)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24623205.svg)](https://doi.org/10.5281/zenodo.24623205)
 
-**English** | [简体中文](./README_ZH.md) | [日本語](./README.ja.md) | [30s Live Sandbox](https://sandbox.longmemos.com) | [UAMP Open Protocol](https://github.com/LongmemOS/uamp-spec) | [Technical Report (DOI)](https://doi.org/10.5281/zenodo.24623205) | [Request Black-Box Blind Eval](./VERIFICATION_REQUEST.md) ([日本語申請](./VERIFICATION_REQUEST.ja.md))
+**English** | [简体中文](./README_ZH.md) | [日本語](./README.ja.md) | [30s Live Sandbox](https://sandbox.longmemos.com) | [UAMP Open Protocol](https://github.com/LongmemOS/uamp-spec) | [arXiv:2612.04831](https://arxiv.org/abs/2612.04831) | [Technical Report (Zenodo DOI)](https://doi.org/10.5281/zenodo.24623205) | [Project Aoba 50Q (JA/Sakura)](./examples/sakura-project-aoba-50q/) | [Request Black-Box Blind Eval](./VERIFICATION_REQUEST.md) ([日本語申請](./VERIFICATION_REQUEST.ja.md))
 
 > **72-Hour Black-Box Blind Eval Walkthrough (10-Question Protocol Fixture):** [English Guide](https://github.com/LongmemOS/uamp-spec/blob/main/docs/EVAL_72H_GUIDE.md) | [日本語ガイド](https://github.com/LongmemOS/uamp-spec/blob/main/docs/EVAL_72H_GUIDE.ja.md) | [简体中文实操指南](https://github.com/LongmemOS/uamp-spec/blob/main/docs/EVAL_72H_GUIDE.zh-CN.md) · **Request 72h Key:** [EN](./VERIFICATION_REQUEST.md) | [日本語](./VERIFICATION_REQUEST.ja.md)
 
@@ -18,7 +19,7 @@ This repository publishes the complete, sanitized, per-question prediction and j
 > **Proprietary Commercial Software & Verification Boundary**
 > - **Closed-Source Core**: LongMemOS Core (`mb-server`) is proprietary commercial software. Only the UAMP protocol/thin SDKs (`uamp-spec`) and this first-party public audit kit (`longmemos-benchmarks`) are published publicly. We do **not** publish core source code, reproducible builds, bare downloadable binaries, or proprietary runtime internals (including internal retrieval pagination, candidate-budget windows, and context-packing parameters).
 > - **Write vs. Read Scope**: Our zero-LLM / zero-learned-embedding / zero-network claim applies strictly to the deterministic write and local indexing path. Downstream Reader LLM inference, optional asynchronous consolidation, and host infrastructure are separate from the deterministic write path.
-> - **Independent Verification Path**: This repository is a verifiable **first-party public audit kit** (not a third-party audit), and the linked Zenodo DOI (`10.5281/zenodo.24623205`) is a technical preprint (not peer-reviewed). Third-party evaluators, benchmark maintainers, or enterprise teams wishing to independently measure end-to-end token usage, latency, memory footprint, and blind-set recall may request access to our **72-hour isolated black-box gateway** (`eval@longmemos.com`, via `uamp-spec v0.2.0`) or schedule an NDA air-gapped live evaluation.
+> - **Independent Verification Path**: This repository is a verifiable **first-party public audit kit** (not a third-party audit), and both [`arXiv:2612.04831`](https://arxiv.org/abs/2612.04831) (`https://doi.org/10.48550/arXiv.2612.04831`) and the linked Zenodo DOI (`10.5281/zenodo.24623205`) are technical preprints (not peer-reviewed). Third-party evaluators, benchmark maintainers, or enterprise teams wishing to independently measure end-to-end token usage, latency, memory footprint, and blind-set recall may request access to our **72-hour isolated black-box gateway** (`eval@longmemos.com`, via `uamp-spec v0.2.0`) or schedule an NDA air-gapped live evaluation.
 
 ---
 
@@ -175,7 +176,7 @@ We explicitly disclose three empirical weaknesses of the frozen `6fe5dc92554adaa
   * All 5 benchmarks (6 splits, 10,957 questions) executed against the exact same frozen binary (`6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba`) and unified default retrieval path — **zero per-benchmark hyperparameter branches, zero LLM-based rerankers, and zero external neural rerankers**.
   * **Context Injection & Commercial Boundary**: LongMemOS explicitly trades zero write-time LLM/embedding tokens for verbatim read-time evidence injection under a single frozen retrieval profile across all 5 benchmarks (no per-benchmark tuning, no external reranker). Internal pagination, candidate-budget, and context-packing parameters are proprietary commercial engine internals; third-party evaluators may directly measure end-to-end token usage, latency, and recall behavior on their own blind datasets via our 72-hour isolated black-box gateway (`eval@longmemos.com`).
 * **Q3: Strict metric boundaries & non-exaggeration disclosures**
-  * **First-Party & Preprint Status:** This repository is a **First-Party Public Audit Kit** (independently offline-recomputable via `verify_public_kit.py`, **not** a third-party audit). The accompanying technical report is published as a Zenodo permanent DOI preprint (`10.5281/zenodo.24623205`, not yet peer-reviewed; arXiv `cs.AI` endorsement in progress).
+  * **First-Party & Preprint Status:** This repository is a **First-Party Public Audit Kit** (independently offline-recomputable via `verify_public_kit.py`, **not** a third-party audit). The accompanying technical report is published on arXiv ([`arXiv:2612.04831`](https://arxiv.org/abs/2612.04831), DOI: [`10.48550/arXiv.2612.04831`](https://doi.org/10.48550/arXiv.2612.04831)) and archived on Zenodo (`10.5281/zenodo.24623205`; technical preprint, not yet peer-reviewed).
   * **LoCoMo 3-Way Split Reporting:** We explicitly distinguish **Categories 1–4 standard (`92.86%`, `1,430/1,540`, aligned with 4-category industry convention)**, **Category 5 adversarial abstention (`65.02%`, `290/446`, disclosed weakness)**, and the **Full 5-Category total (`86.61%`, `1,720/1,986`)**.
   * **MemoryAgentBench Strict Alignment & Pairwise Test:** Different papers aggregate the 14 canonical sources differently, so we publish all 5 standard formulas side-by-side. Under strict Table-1 R@5 alignment (`63.6383%` / `63.64%`) against 7-turn `gpt-5-mini` agentic Infini Memory-A (`64.70%`), **we do not claim to exceed Infini** — this is reported strictly as a **System-Level** comparison, alongside our matched-input paired experiment across 225 questions (**`AB-225`**).
   * **BEAM Stress Memory vs. Typical Idle RAM:** **BEAM 1M (`73.86%`)** and **BEAM 10M (`62.00%`, stress-test peak RSS `~195 MB`)** represent extreme multi-million-token stress workloads and are physically distinct from typical desktop/edge idle resident RAM (`~75 MB`, `47.1 MiB` observed floor).
@@ -191,6 +192,8 @@ We explicitly disclose three empirical weaknesses of the frozen `6fe5dc92554adaa
 
 ## Scenario-Routed References & Fixed Releases
 
+* **arXiv Technical Preprint (`cs.AI`)**: https://arxiv.org/abs/2612.04831 (PDF: https://arxiv.org/pdf/2612.04831 · DOI: https://doi.org/10.48550/arXiv.2612.04831)
+* **Sakura Internet AI Engine Japanese 50Q Benchmark (Project Aoba, Zennfes Autumn 2026)**: [`examples/sakura-project-aoba-50q/`](./examples/sakura-project-aoba-50q/) (50-question synthetic JA dataset, full failure logs, minimal reproducer; companion Zenn article: https://zenn.dev/longmemos/articles/25849c4cb92301)
 * **Pinned Audit Kit Release (`v2.0.5-audit-20261127`)**: https://github.com/LongmemOS/longmemos-benchmarks/releases/tag/v2.0.5-audit-20261127
 * **Pinned UAMP Open Protocol Release (`v0.2.0`)**: https://github.com/LongmemOS/uamp-spec/releases/tag/v0.2.0
 * **LoCoMo Cat 5 Abstention & Byte-Span Provenance (EN Technical Note)**: https://longmemos.com/adversarial-abstention-byte-span-provenance-agentic-memory-os-20261202
@@ -203,6 +206,17 @@ We explicitly disclose three empirical weaknesses of the frozen `6fe5dc92554adaa
 * **Sanitized Evaluation Logs & Reports:** [CC-BY-4.0](./LICENSE-DATA) (see [`NOTICE`](./NOTICE) for upstream benchmark copyright attributions)
 
 ```bibtex
+@misc{wang2026longmemos,
+      title={LongMemOS: Zero-LLM-Write Deterministic Long-Term Memory for Enterprise AI Agents},
+      author={Yi Wang},
+      year={2026},
+      eprint={2612.04831},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      doi={10.48550/arXiv.2612.04831},
+      url={https://arxiv.org/abs/2612.04831}
+}
+
 @misc{wang2026longmemos_report,
   author    = {Wang, Yi},
   title     = {{LongMemOS: Zero-LLM-Write Deterministic Long-Term Memory for Enterprise AI Agents}},

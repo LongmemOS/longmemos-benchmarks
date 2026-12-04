@@ -1,0 +1,265 @@
+{
+  "benchmark": "Zennfes Autumn 2026 — Project Aoba Japanese Spec-Evolution Evaluation",
+  "mode": "live",
+  "generated_at_utc": "2026-12-03T08:19:03+00:00",
+  "dataset_id": "project_aoba_jp_50q",
+  "sessions_ingested": 12,
+  "turns_ingested": 168,
+  "questions_evaluated": 50,
+  "top_k": 8,
+  "models_verified": {
+    "primary_chat": "llm-jp-3.1-8x13b-instruct4",
+    "alt_chat": "gpt-oss-120b",
+    "embed": "multilingual-e5-large"
+  },
+  "circuit_breaker": {
+    "max_total_requests": 300,
+    "actual_total_sakura_requests": 274,
+    "actual_chat_requests": 212,
+    "actual_embed_requests": 62,
+    "within_budget": true
+  },
+  "local_vault_telemetry": {
+    "data_endpoint": "http://127.0.0.1:18090",
+    "scope": "org:aoba/proj:erp_renewal",
+    "version": "2.0.5",
+    "edition": "enterprise",
+    "license_state": "active",
+    "ingested_turns": 168,
+    "ingest_wall_p50_ms": 8.317,
+    "ingest_wall_p95_ms": 18.047,
+    "recall_wall_p50_ms": 15.443,
+    "recall_wall_p95_ms": 21.341,
+    "server_recall_p50_ms": 0.266,
+    "server_recall_p95_ms": 0.547,
+    "resident_memory_bytes_after_ingest": 12967936,
+    "resident_memory_bytes_end": 15798272,
+    "peak_resident_memory_bytes": 28409856,
+    "verify_ok": "50/50",
+    "b2_reingest_calls": 0
+  },
+  "groups": {
+    "Group_A_LLM_Memory_Rerank": {
+      "model_chat": "llm-jp-3.1-8x13b-instruct4",
+      "model_embed": "multilingual-e5-large",
+      "reingest_calls": null,
+      "correct": 36,
+      "total": 50,
+      "accuracy_pct": 72.0,
+      "by_category": {
+        "spec_override": {
+          "total": 12,
+          "correct": 11,
+          "accuracy_pct": 91.7
+        },
+        "precision_detail": {
+          "total": 10,
+          "correct": 8,
+          "accuracy_pct": 80.0
+        },
+        "temporal_reasoning": {
+          "total": 10,
+          "correct": 8,
+          "accuracy_pct": 80.0
+        },
+        "cross_session_constraint": {
+          "total": 8,
+          "correct": 3,
+          "accuracy_pct": 37.5
+        },
+        "negation_abstention": {
+          "total": 10,
+          "correct": 6,
+          "accuracy_pct": 60.0
+        }
+      },
+      "verify_ok_count": null,
+      "chat_reqs_total": 112,
+      "embed_reqs_total": 62,
+      "by_phase_reqs": {
+        "ingest": {
+          "chat_reqs": 12,
+          "embed_reqs": 12
+        },
+        "recall": {
+          "chat_reqs": 0,
+          "embed_reqs": 50
+        },
+        "rerank": {
+          "chat_reqs": 50,
+          "embed_reqs": 0
+        },
+        "generate": {
+          "chat_reqs": 50,
+          "embed_reqs": 0
+        }
+      },
+      "prompt_tokens_total": 85544,
+      "completion_tokens_total": 17531,
+      "qa_e2e_p50_ms": 4180.636,
+      "qa_e2e_p95_ms": 6365.577,
+      "quota_projection": {
+        "chat_monthly_free_limit": 3000,
+        "embed_monthly_free_limit": 10000,
+        "setup_chat_reqs": 12,
+        "setup_embed_reqs": 12,
+        "qa_chat_reqs_per_q": 2,
+        "qa_embed_reqs_per_q": 1,
+        "write_chat_reqs_per_session": 1.0,
+        "write_embed_reqs_per_session": 1.0,
+        "chat_3000_sustainable_qa": 1494,
+        "embed_10000_sustainable_qa": 9988,
+        "effective_monthly_qa_capacity": 1494,
+        "quota_bottleneck": "chat_3000"
+      }
+    },
+    "Group_B_LongMemOS_Passthrough": {
+      "model_chat": "llm-jp-3.1-8x13b-instruct4",
+      "model_embed": "none_0_embed",
+      "reingest_calls": null,
+      "correct": 38,
+      "total": 50,
+      "accuracy_pct": 76.0,
+      "by_category": {
+        "spec_override": {
+          "total": 12,
+          "correct": 12,
+          "accuracy_pct": 100.0
+        },
+        "precision_detail": {
+          "total": 10,
+          "correct": 10,
+          "accuracy_pct": 100.0
+        },
+        "temporal_reasoning": {
+          "total": 10,
+          "correct": 8,
+          "accuracy_pct": 80.0
+        },
+        "cross_session_constraint": {
+          "total": 8,
+          "correct": 3,
+          "accuracy_pct": 37.5
+        },
+        "negation_abstention": {
+          "total": 10,
+          "correct": 5,
+          "accuracy_pct": 50.0
+        }
+      },
+      "verify_ok_count": 50,
+      "chat_reqs_total": 50,
+      "embed_reqs_total": 0,
+      "by_phase_reqs": {
+        "ingest": {
+          "chat_reqs": 0,
+          "embed_reqs": 0
+        },
+        "recall": {
+          "chat_reqs": 0,
+          "embed_reqs": 0
+        },
+        "rerank": {
+          "chat_reqs": 0,
+          "embed_reqs": 0
+        },
+        "generate": {
+          "chat_reqs": 50,
+          "embed_reqs": 0
+        }
+      },
+      "prompt_tokens_total": 32758,
+      "completion_tokens_total": 11055,
+      "qa_e2e_p50_ms": 2089.766,
+      "qa_e2e_p95_ms": 4269.954,
+      "quota_projection": {
+        "chat_monthly_free_limit": 3000,
+        "embed_monthly_free_limit": 10000,
+        "setup_chat_reqs": 0,
+        "setup_embed_reqs": 0,
+        "qa_chat_reqs_per_q": 1,
+        "qa_embed_reqs_per_q": 0,
+        "write_chat_reqs_per_session": 0.0,
+        "write_embed_reqs_per_session": 0.0,
+        "chat_3000_sustainable_qa": 3000,
+        "embed_10000_sustainable_qa": null,
+        "effective_monthly_qa_capacity": 3000,
+        "quota_bottleneck": "chat_3000"
+      }
+    },
+    "Group_B2_LongMemOS_ModelSwitch_120B": {
+      "model_chat": "gpt-oss-120b",
+      "model_embed": "none_0_embed",
+      "reingest_calls": 0,
+      "correct": 42,
+      "total": 50,
+      "accuracy_pct": 84.0,
+      "by_category": {
+        "spec_override": {
+          "total": 12,
+          "correct": 12,
+          "accuracy_pct": 100.0
+        },
+        "precision_detail": {
+          "total": 10,
+          "correct": 8,
+          "accuracy_pct": 80.0
+        },
+        "temporal_reasoning": {
+          "total": 10,
+          "correct": 8,
+          "accuracy_pct": 80.0
+        },
+        "cross_session_constraint": {
+          "total": 8,
+          "correct": 4,
+          "accuracy_pct": 50.0
+        },
+        "negation_abstention": {
+          "total": 10,
+          "correct": 10,
+          "accuracy_pct": 100.0
+        }
+      },
+      "verify_ok_count": 50,
+      "chat_reqs_total": 50,
+      "embed_reqs_total": 0,
+      "by_phase_reqs": {
+        "ingest": {
+          "chat_reqs": 0,
+          "embed_reqs": 0
+        },
+        "recall": {
+          "chat_reqs": 0,
+          "embed_reqs": 0
+        },
+        "rerank": {
+          "chat_reqs": 0,
+          "embed_reqs": 0
+        },
+        "generate": {
+          "chat_reqs": 50,
+          "embed_reqs": 0
+        }
+      },
+      "prompt_tokens_total": 58392,
+      "completion_tokens_total": 19890,
+      "qa_e2e_p50_ms": 2062.851,
+      "qa_e2e_p95_ms": 4282.12,
+      "quota_projection": {
+        "chat_monthly_free_limit": 3000,
+        "embed_monthly_free_limit": 10000,
+        "setup_chat_reqs": 0,
+        "setup_embed_reqs": 0,
+        "qa_chat_reqs_per_q": 1,
+        "qa_embed_reqs_per_q": 0,
+        "write_chat_reqs_per_session": 0.0,
+        "write_embed_reqs_per_session": 0.0,
+        "chat_3000_sustainable_qa": 3000,
+        "embed_10000_sustainable_qa": null,
+        "effective_monthly_qa_capacity": 3000,
+        "quota_bottleneck": "chat_3000"
+      }
+    }
+  }
+}

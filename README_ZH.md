@@ -5,9 +5,10 @@
 [![极致内存](https://img.shields.io/badge/常驻内存-~75%20MB%20%28千万字峰值%20195%20MB%29-informational)](#架构概要与双层透明验真体系)
 [![代码许可](https://img.shields.io/badge/代码许可-Apache--2.0-lightgrey)](./LICENSE-CODE)
 [![数据许可](https://img.shields.io/badge/审计数据-CC--BY--4.0-lightgrey)](./LICENSE-DATA)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.04831-b31b1b.svg)](https://arxiv.org/abs/2612.04831)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24623205.svg)](https://doi.org/10.5281/zenodo.24623205)
 
-[English](./README.md) | **简体中文** | [日本語](./README.ja.md) | [30秒自助沙箱](https://sandbox.longmemos.com) | [UAMP 开放记忆协议规范](https://github.com/LongmemOS/uamp-spec) | [技术报告 (Zenodo DOI)](https://doi.org/10.5281/zenodo.24623205) | [申请第三方黑盒盲测复验](./VERIFICATION_REQUEST.md)
+[English](./README.md) | **简体中文** | [日本語](./README.ja.md) | [30秒自助沙箱](https://sandbox.longmemos.com) | [UAMP 开放记忆协议规范](https://github.com/LongmemOS/uamp-spec) | [arXiv:2612.04831](https://arxiv.org/abs/2612.04831) | [技术报告 (Zenodo DOI)](https://doi.org/10.5281/zenodo.24623205) | [Project Aoba 50Q 日语实测](./examples/sakura-project-aoba-50q/) | [申请第三方黑盒盲测复验](./VERIFICATION_REQUEST.md)
 
 本仓库公开发布 **LongMemOS** 在**五大国际权威长程记忆基准（六大完整官方集合，累计 10,957 题）**上的逐题脱敏预测、裁判打分与不可变运行锁文件。全部 6 个集合均在同一枚冻结的单二进制 Rust 确定性内核（`mb-server`，SHA-256：`6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba`）上直跑完成：**写入阶段 0 次大模型调用、0 次学习型 Embedding、零单榜特调**。
 
@@ -135,6 +136,8 @@ print("VERIFIED:", item["event_id"], ver["recomputed_sha256"])
 
 ## 按场景分流文档与固定发布版本
 
+* **arXiv 技术预印本 (`cs.AI`)**: https://arxiv.org/abs/2612.04831 （PDF: https://arxiv.org/pdf/2612.04831 · DOI: https://doi.org/10.48550/arXiv.2612.04831）
+* **さくらインターネット AI Engine 日语 50 题实测（Project Aoba，Zennfes Autumn 2026）**: [`examples/sakura-project-aoba-50q/`](./examples/sakura-project-aoba-50q/) （50 题日语合成数据集、全量误答日志与最小复现脚本；配套 Zenn 参赛文：https://zenn.dev/longmemos/articles/25849c4cb92301）
 * **公开分数复算工具包 固定发布版本 (`v2.0.5-audit-20261127`)**: https://github.com/LongmemOS/longmemos-benchmarks/releases/tag/v2.0.5-audit-20261127
 * **UAMP v0.2.0 开放协议规范 固定发布版本**: https://github.com/LongmemOS/uamp-spec/releases/tag/v0.2.0
 * **英文基准复盘与对抗拒答拆解（EN 官网落地页）**: https://longmemos.com/adversarial-abstention-byte-span-provenance-agentic-memory-os-20261202
@@ -147,6 +150,17 @@ print("VERIFIED:", item["event_id"], ver["recomputed_sha256"])
 * **脱敏评测数据与报告**：[CC-BY-4.0](./LICENSE-DATA)（上游题库版权归属详见 [`NOTICE`](./NOTICE)）
 
 ```bibtex
+@misc{wang2026longmemos,
+      title={LongMemOS: Zero-LLM-Write Deterministic Long-Term Memory for Enterprise AI Agents},
+      author={Yi Wang},
+      year={2026},
+      eprint={2612.04831},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      doi={10.48550/arXiv.2612.04831},
+      url={https://arxiv.org/abs/2612.04831}
+}
+
 @misc{wang2026longmemos_report,
   author    = {Wang, Yi},
   title     = {{LongMemOS: Zero-LLM-Write Deterministic Long-Term Memory for Enterprise AI Agents}},

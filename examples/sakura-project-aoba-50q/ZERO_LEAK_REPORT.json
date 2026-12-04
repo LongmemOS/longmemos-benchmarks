@@ -1,0 +1,70 @@
+{
+  "generated_at_utc": "2026-12-03T08:21:46+00:00",
+  "passed": true,
+  "total_hits": 0,
+  "dynamic_secret_patterns_checked": 5,
+  "export_bundle_scan": {
+    "scanned_file_count": 7,
+    "total_hits": 0,
+    "passed": true,
+    "rule_hits": {
+      "plaintext_secrets": 0,
+      "member_ids": 0,
+      "email_addresses": 0,
+      "private_paths_and_usernames": 0,
+      "private_lan_ips": 0,
+      "legacy_or_customer_names": 0,
+      "internal_channel_or_engine_terms": 0,
+      "marketing_superlatives": 0,
+      "export_local_paths_or_binary": 0,
+      "loaded_secret_fragments": 0
+    },
+    "findings": [],
+    "file_sha256s": {
+      "data/project_aoba_jp_50q.json": "22a681fcb0ff7277e438f55106f0af4f48d68f4d826e3d4523dbf832c1759679",
+      "failure_cases.md": "58d975bd315e938a47fd13477e5ce01d421173b1e9bf5fa344eea221f8085d33",
+      "README_HANDOFF.md": "9a4f92822e5cb4ed443a55fb831648f3c6e724936bbcb9505b46dab86aec7427",
+      "repro_minimal_sakura_longmemos.py": "86332b9bd628f0ee7a0bc7098c22f6d6e5bcdf23550465c419318ca9bd47cb77",
+      "sakura_comparison_table.md": "89dd971b3251df8a718efda12f0e082bcf908fde305c03332ac807d2df0c33e6",
+      "sakura_eval_summary.json": "408fac6abac9a4dc90966350428080f32395c4a195d2dd0b3df4e33ac6e77774",
+      "sha256_evidence_ledger.json": "1575f7ca65a4187796782a1c9f8074510d1e284cd1e687fcc7584369d858dd6d"
+    }
+  },
+  "project_source_scan": {
+    "scanned_file_count": 18,
+    "total_hits": 0,
+    "passed": true,
+    "rule_hits": {
+      "plaintext_secrets": 0,
+      "member_ids": 0,
+      "email_addresses": 0,
+      "private_paths_and_usernames": 0,
+      "private_lan_ips": 0,
+      "legacy_or_customer_names": 0,
+      "internal_channel_or_engine_terms": 0,
+      "marketing_superlatives": 0,
+      "loaded_secret_fragments": 0
+    },
+    "findings": [],
+    "file_sha256s": {
+      ".env.example": "2d081d1a184824fec25617e9446afca730e7ea845cd8507e1b1d1b27594b2f7c",
+      ".gitignore": "098503e925b7754bbc51aa8af97e89ccdaeb89d6d3ae403d8ad74fe7e236616f",
+      "data/project_aoba_jp_50q.json": "22a681fcb0ff7277e438f55106f0af4f48d68f4d826e3d4523dbf832c1759679",
+      "outputs/comparison_table.md": "666e55a6a42d4a4715fc98180f9cab7444e9c1527e0161075949b7a2203c54ac",
+      "outputs/eval_summary.json": "ffbf3a4687e4a510286b7045eb997807c02533014f01352589c8f696724d1557",
+      "outputs/failure_cases.md": "58d975bd315e938a47fd13477e5ce01d421173b1e9bf5fa344eea221f8085d33",
+      "outputs/preflight_receipt.json": "52cecf7909dc430b917fc41b08adfa77d0dcf66d8e1fb07c92ad223523e1e990",
+      "outputs/raw_arm_results.json": "3c560d3443e06d80b4491568c20f9a8a30d1b4385e869137f25f7ca0d351c034",
+      "outputs/sakura_comparison_table.md": "89dd971b3251df8a718efda12f0e082bcf908fde305c03332ac807d2df0c33e6",
+      "outputs/sakura_eval_summary.json": "408fac6abac9a4dc90966350428080f32395c4a195d2dd0b3df4e33ac6e77774",
+      "outputs/sakura_preflight_ledger.jsonl": "30df6c6adc552ba80a99d024798e4dec91f235df73e93d239780aacc0d6ce327",
+      "outputs/sakura_request_ledger.jsonl": "42ec427b9a3f80f32050894017b429f3e0cb04b47315f55fa7c7646a4757980b",
+      "outputs/sha256_evidence_ledger.json": "1575f7ca65a4187796782a1c9f8074510d1e284cd1e687fcc7584369d858dd6d",
+      "README.md": "6703ebeeb1a3fe191be34a9767e907571055483bfe4a8c268f58f4e334a64f78",
+      "scripts/export_zenn_handoff.py": "970fdf600be532b9237cef6f194a8345dabfd47e18ce077e3dc9c258ee904ef4",
+      "scripts/generate_aoba_dataset.py": "6bf357dde857061431173510bd27bba2ecc400b80f655ccad16399a2916e69b0",
+      "scripts/manage_local_lmos.py": "dc394ead0d3b7333a2fe40eac9ec1d3f797bf6c7f06560509b3df60638ac36dd",
+      "scripts/run_sakura_eval.py": "41a712c1ae80d977698e8e73c57c4c7f5c1502a36e56411efb5d152a13d9c3ab"
+    }
+  }
+}

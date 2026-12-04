@@ -1,8 +1,9 @@
 # LongMemOS 公開ベンチマーク監査キット（10,957問・オフライン再現検証）
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.04831-b31b1b.svg)](https://arxiv.org/abs/2612.04831)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24623205.svg)](https://doi.org/10.5281/zenodo.24623205)
 
-[English](./README.md) | [简体中文](./README_ZH.md) | **日本語** | [30秒サンドボックス](https://sandbox.longmemos.com) | [UAMP v0.2.0 Open Protocol](https://github.com/LongmemOS/uamp-spec/releases/tag/v0.2.0) | [Technical Report (DOI)](https://doi.org/10.5281/zenodo.24623205) | [公式サイト (JA)](https://longmemos.com/ja) | [Request Black-Box Blind Eval](./VERIFICATION_REQUEST.md)
+[English](./README.md) | [简体中文](./README_ZH.md) | **日本語** | [30秒サンドボックス](https://sandbox.longmemos.com) | [UAMP v0.2.0 Open Protocol](https://github.com/LongmemOS/uamp-spec/releases/tag/v0.2.0) | [arXiv:2612.04831](https://arxiv.org/abs/2612.04831) | [Technical Report (Zenodo DOI)](https://doi.org/10.5281/zenodo.24623205) | [Project Aoba 50Q (さくらAI Engine実測)](./examples/sakura-project-aoba-50q/) | [公式サイト (JA)](https://longmemos.com/ja) | [Request Black-Box Blind Eval](./VERIFICATION_REQUEST.md)
 
 本リポジトリは、AI エージェント向け決定論的長期記憶 OS **LongMemOS** の公開ベンチマーク監査パッケージ（`public-audit-kit`）を収録しています。
 
@@ -105,6 +106,8 @@ print("VERIFIED:", item["event_id"], ver["recomputed_sha256"])
 
 ## 関連リンク（シナリオ別）
 
+- **arXiv 技術プレプリント (`cs.AI`)**: https://arxiv.org/abs/2612.04831 （PDF: https://arxiv.org/pdf/2612.04831 · DOI: https://doi.org/10.48550/arXiv.2612.04831）
+- **さくらインターネット AI Engine 日本語50問ベンチマーク（Project Aoba / Zennfes Autumn 2026）**: [`examples/sakura-project-aoba-50q/`](./examples/sakura-project-aoba-50q/) （合成50問データセット・全誤答ログ・最小再現スクリプト / 解説 Zenn 記事: https://zenn.dev/longmemos/articles/25849c4cb92301）
 - **規程改定・時系列監査と RAG 精度限界の実装解説（JA ランディングページ）**: https://longmemos.com/ja/rag-limits-temporal-rule-audit-longmemeval-2026
 - **UTF-8 バイトオフセット・SHA-256 整合性検証（JA ランディングページ）**: https://longmemos.com/ja/byte-offset-sha256-evidence-chain-onprem-llm-memory-20261202
 - **公開スコアの再計算キット 固定リリース (`v2.0.5-audit-20261127`)**: https://github.com/LongmemOS/longmemos-benchmarks/releases/tag/v2.0.5-audit-20261127
@@ -116,6 +119,17 @@ print("VERIFIED:", item["event_id"], ver["recomputed_sha256"])
 ## 引用 (Citation)
 
 ```bibtex
+@misc{wang2026longmemos,
+      title={LongMemOS: Zero-LLM-Write Deterministic Long-Term Memory for Enterprise AI Agents},
+      author={Yi Wang},
+      year={2026},
+      eprint={2612.04831},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      doi={10.48550/arXiv.2612.04831},
+      url={https://arxiv.org/abs/2612.04831}
+}
+
 @misc{wang2026longmemos_report,
   author    = {Wang, Yi},
   title     = {{LongMemOS: Zero-LLM-Write Deterministic Long-Term Memory for Enterprise AI Agents}},
