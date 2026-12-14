@@ -8,22 +8,29 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2612.04831-b31b1b.svg)](https://arxiv.org/abs/2612.04831)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24623205.svg)](https://doi.org/10.5281/zenodo.24623205)
 
-**English** | [简体中文](./README_ZH.md) | [日本語](./README.ja.md) | [30s Live Sandbox](https://sandbox.longmemos.com) | [UAMP Open Protocol](https://github.com/LongmemOS/uamp-spec) | [arXiv:2612.04831](https://arxiv.org/abs/2612.04831) | [Technical Report (Zenodo DOI)](https://doi.org/10.5281/zenodo.24623205) | [Project Aoba 50Q (JA/Sakura)](./examples/sakura-project-aoba-50q/) | [Request Black-Box Blind Eval](./VERIFICATION_REQUEST.md) ([日本語申請](./VERIFICATION_REQUEST.ja.md))
+**English** | [简体中文](./README_ZH.md) | [日本語](./README.ja.md) | [Read-only sandbox](https://sandbox.longmemos.com) | [UAMP v1.0.0](https://github.com/LongmemOS/uamp-spec) | [arXiv:2612.04831](https://arxiv.org/abs/2612.04831) | [Technical Report (Zenodo DOI)](https://doi.org/10.5281/zenodo.24623205) | [Project Aoba 50Q (JA/Sakura)](./examples/sakura-project-aoba-50q/) | [Request Black-Box Blind Eval](./VERIFICATION_REQUEST.md) ([日本語申請](./VERIFICATION_REQUEST.ja.md))
 
-> **72-Hour Black-Box Blind Eval Walkthrough (10-Question Protocol Fixture):** [English Guide](https://github.com/LongmemOS/uamp-spec/blob/main/docs/EVAL_72H_GUIDE.md) | [日本語ガイド](https://github.com/LongmemOS/uamp-spec/blob/main/docs/EVAL_72H_GUIDE.ja.md) | [简体中文实操指南](https://github.com/LongmemOS/uamp-spec/blob/main/docs/EVAL_72H_GUIDE.zh-CN.md) · **Request 72h Key:** [EN](./VERIFICATION_REQUEST.md) | [日本語](./VERIFICATION_REQUEST.ja.md)
+> **72-Hour Black-Box Blind Eval Walkthrough (10-Question Protocol Fixture):** [English Guide](https://github.com/LongmemOS/uamp-spec/blob/main/docs/EVAL_72H_GUIDE.md) | [日本語ガイド](https://github.com/LongmemOS/uamp-spec/blob/main/docs/EVAL_72H_GUIDE.ja.md) | [简体中文实操指南](https://github.com/LongmemOS/uamp-spec/blob/main/docs/EVAL_72H_GUIDE.zh-CN.md) · **Evaluation requests** [EN](./VERIFICATION_REQUEST.md) | [日本語](./VERIFICATION_REQUEST.ja.md)
 
-This repository publishes the complete, sanitized, per-question prediction and judgment artifacts for **LongMemOS** across **five major public long-term memory benchmarks (six splits, 10,957 total questions)** evaluated on a single frozen, deterministic Rust kernel (`mb-server`, SHA-256: `6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba`) with **zero write-time LLM calls**, **zero learned embeddings during ingestion**, and **zero per-benchmark tuning**.
+This repository publishes sanitized predictions and judgments for **LongMemOS** across **five benchmarks, six splits and 10,957 questions**. The [arXiv:2612.04831v1 Table 1](https://arxiv.org/abs/2612.04831) results use a single frozen build (`6fe5dc92`). The [Zenodo archive](https://doi.org/10.5281/zenodo.24623205) identifies the report by DOI `10.5281/zenodo.24623205`.
 
-> **Package Integrity Guarantee:** The [`public-audit-kit/`](./public-audit-kit/) subdirectory is preserved bit-for-bit untouched from the double-audited release seal (`SHA256SUMS.txt` digest: `faa2b703d59569971b297b7f49b1950cc6066922f728cd05425d11c05c59cb1f`; tarball SHA-256: `3b4f04f7713e4af4c982f04935d75924f6e402b8af804fee3065abba6c64dcd5`).
+> **Package integrity.** The [audit kit](./public-audit-kit/) matches the archived release byte for byte.
+> - Manifest SHA-256 `faa2b703d59569971b297b7f49b1950cc6066922f728cd05425d11c05c59cb1f`
+> - Tarball SHA-256 `3b4f04f7713e4af4c982f04935d75924f6e402b8af804fee3065abba6c64dcd5`
 
 > **Proprietary Commercial Software & Verification Boundary**
-> - **Closed-Source Core**: LongMemOS Core (`mb-server`) is proprietary commercial software. Only the UAMP protocol/thin SDKs (`uamp-spec`) and this first-party public audit kit (`longmemos-benchmarks`) are published publicly. We do **not** publish core source code, reproducible builds, bare downloadable binaries, or proprietary runtime internals (including internal retrieval pagination, candidate-budget windows, and context-packing parameters).
-> - **Write vs. Read Scope**: Our zero-LLM / zero-learned-embedding / zero-network claim applies strictly to the deterministic write and local indexing path. Downstream Reader LLM inference, optional asynchronous consolidation, and host infrastructure are separate from the deterministic write path.
-> - **Independent Verification Path**: This repository is a verifiable **first-party public audit kit** (not a third-party audit), and both [`arXiv:2612.04831`](https://arxiv.org/abs/2612.04831) (`https://doi.org/10.48550/arXiv.2612.04831`) and the linked Zenodo DOI (`10.5281/zenodo.24623205`) are technical preprints (not peer-reviewed). Third-party evaluators, benchmark maintainers, or enterprise teams wishing to independently measure end-to-end token usage, latency, memory footprint, and blind-set recall may request access to our **72-hour isolated black-box gateway** (`eval@longmemos.com`, via `uamp-spec v0.2.0`) or schedule an NDA air-gapped live evaluation.
+> - **Scope of publication.** LongMemOS is closed-source commercial software. The [UAMP specification and SDKs](https://github.com/LongmemOS/uamp-spec) and this audit kit are public. The kit lets you recompute scores from released records without running the engine.
+> - **Scope of measurement.** Writing and indexing the test records required no LLM or learned embedding calls. Answer generation and judging are separate evaluation steps.
+> - **Evidence.** The authors provide the audit kit and preprint. For an independent test with your own questions, see the [blind evaluation request](./VERIFICATION_REQUEST.md).
 
 ---
 
 ## Canonical Benchmark Matrix (10,957 Questions)
+
+The matrix below reports the frozen evaluation. The CR-MH result was **10/100** (SubEM). The [commercial release measurements](#commercial-release-evolution) use separate runs.
+
+- **Readers.** LongMemEval-S and LongMemEval-M used `deepseek-v4-1-flash-261017`. LoCoMo, BEAM, PersonaMem-v2 and MemoryAgentBench used `deepseek-v4.1-flash-1017`.
+- **Scoring.** `gpt-4o-2024-08-06` judged 9,286 questions. The remaining 1,671 questions, all from MemoryAgentBench, were scored with deterministic metrics.
 
 | Benchmark | Split / Scope | Questions | Audited Score | Key Verified Highlights & Strict Comparability Notes |
 | :--- | :--- | ---: | :--- | :--- |
@@ -54,9 +61,24 @@ To eliminate any ambiguity about partial-credit inflation across the 11 score le
 
 ---
 
+## Commercial Release Evolution
+
+Each CR-MH comparison uses its own starting score for the specified evidence budget. These release measurements leave the frozen Table 1 results unchanged.
+
+| Release | Measurement | Result |
+|---|---|---|
+| LongMemOS Enterprise v2.6.0 GA | CR-MH, tight 12 KiB budget | **23 → 83/100** (change in non-content overhead **-36.14%**) |
+| v2.6.0 GA | CR-MH, wider budget | **64 → 92/100** |
+| v2.6.0 GA | BEAM-10M peak memory | **66.58 MiB** |
+| LongMemOS Enterprise v2.6.1 GA | [UAMP v1.0.0](https://github.com/LongmemOS/uamp-spec/tree/v1.0.0) black-box HTTP conformance | **44/44** checks passed |
+
+Verify the signed v2.6.1 artifacts in [Trust Center v6](https://longmemos.com/trust). For [ZeroOS v2.2.0-GA](https://zeroosai.com/) and other clients, see the integration guide in [English](https://longmemos.com/integrate) or [Japanese](https://longmemos.com/ja/integrate).
+
+---
+
 ## Quick Offline Verification (Zero External Dependencies)
 
-Verify all **10,957 records**, recompute every published metric from the sanitized per-question predictions/judgments, and validate SHA-256 package integrity locally in under 10 seconds using standard Python 3 (stdlib only, no `pip install`, works completely offline):
+Verify the **10,957 records**, recompute the published metrics and check the package digests with the Python 3.10+ standard library. After cloning the repository, you can run the verifier offline.
 
 ```bash
 git clone https://github.com/LongmemOS/longmemos-benchmarks.git
@@ -74,11 +96,13 @@ You can also independently re-score any benchmark subset by feeding the `predict
 
 ---
 
-## 30-Second Live Sandbox (https://sandbox.longmemos.com)
+## Read-only sandbox and API examples
 
-Test **LongMemOS sandbox core (zero write-time generative LLM, zero embedded models; commercial engine closed-source)** over **UAMP v0.2.0** in 30 seconds without any sales call or NDA:
+Explore the [read-only sandbox](https://sandbox.longmemos.com) without signing in. You can inspect sample results and their source evidence.
 
-1. Open <https://sandbox.longmemos.com>, pass **Cloudflare Turnstile**, and sign in with **GitHub OAuth** (`read:user` only, account age >= 7 days) to receive a one-time API key locked to `org:sandbox/user:<uid>` (`2 QPS`, max concurrency `2`, `300 req/day`, `top_k <= 10`, `8 KiB` max payload, `1,000 events / 10 MiB` cap, `14-day` inactivity shred, `0` artificial sleep; inspect usage via `GET /v2/usage`).
+**Optional API exercise.** The examples below write a test record and require a scoped key.
+
+1. For write access, sign in with GitHub in the sandbox. Use the key and scope issued to you in place of the placeholders below. Keep the key private.
 2. Run an immediate `ingest` -> `recall` smoke test via `curl`:
 
 ```bash
@@ -134,17 +158,17 @@ print("VERIFIED:", item["event_id"], ver["recomputed_sha256"])
 
 ## Architecture Summary & Two-Layer Open Verification Model
 
-* **Deterministic, Zero-Write-Tax Kernel:** Single-binary Rust engine (**LongMemOS Core**) backed by an immutable SQLite truth store and an in-process embedded lightweight graph index (zero external vector database, zero external sidecar runtimes). Ingestion performs **0 LLM calls and 0 learned embedding calls** (`$0` write-time model cost), anchoring every record to immutable UTF-8 byte offsets with dual SHA-256 verification and deterministic `supersedes` version chains.
-* **Physical Footprint:** `~75 MB` typical resident RAM (`47.1 MiB` observed floor), `0.167 s` cold start, and `~195 MB` peak RAM at 10M-token BEAM scale.
-* **Commercial Boundary & Reproducibility:** `mb-server` is commercial closed-source software. To guarantee rigorous scientific verifiability without exposing proprietary retrieval weights, ranking formulas, or private prompts, we operate a **two-layer verification model**:
+* **Evidence.** You can check a recalled passage against the SHA-256 digest for the original UTF-8 byte range. Version links (`supersedes`) identify the records that a later rule replaced.
+* **Frozen build footprint.** `~75 MB` typical resident RAM (`47.1 MiB` observed floor), `0.167 s` cold start, and `~195 MB` peak RAM at 10M-token BEAM scale.
+* **Verification options.** Choose a method based on what you need to check.
   1. **Public Audit Kit (This Repository):** Complete per-question outputs, judge scores, run locks, and zero-dependency offline recomputation scripts across all 10,957 questions.
-  2. **Black-Box Blind Evaluation Gateway (`uamp-eval-gateway`):** For leaderboard maintainers, academic reviewers, and enterprise technical due diligence, we issue time-limited, sandboxed HTTPS API keys conforming to the open [UAMP Specification](https://github.com/LongmemOS/uamp-spec) so third parties can execute private blind test sets against the live frozen engine. See [`VERIFICATION_REQUEST.md`](./VERIFICATION_REQUEST.md).
+  2. **Blind evaluation.** To test unpublished questions through the public protocol, see the [evaluation instructions](./VERIFICATION_REQUEST.md).
 
 ---
 
 ## Sanitization & Redaction Disclosure
 
-Before public release, all 19 audit files passed independent double-party security and leak auditing (0 credentials, 0 internal paths/hostnames, 0 Rust crate/table/weight/prompt identifiers). A conservative lexical redaction pass replaced sensitive tokens exclusively inside free-text `prediction` strings with `[redacted]` while preserving 100% of `item_id`, `judge_score`, `judge_verdict`, and `judge_model` fields verbatim:
+The release review covered all 19 files in the audit kit. Redactions replaced sensitive spans in `prediction` with `[redacted]`. The `item_id`, `judge_score`, `judge_verdict` and `judge_model` fields were preserved verbatim.
 
 | Benchmark | Redacted Rows | `[redacted]` Spans | Notes |
 | :--- | ---: | ---: | :--- |
@@ -159,35 +183,36 @@ Before public release, all 19 audit files passed independent double-party securi
 
 ## Known Limitations (Transparent Disclosure)
 
-We explicitly disclose three empirical weaknesses of the frozen `6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba` kernel currently targeted for our upcoming v2.1 deterministic release:
+These limitations apply to the frozen build `6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba`.
 
 1. **Adversarial Abstention (`LoCoMo Cat 5: 65.02%`):** Over-answering under high-similarity distractors when ground-truth evidence is absent.
 2. **Multi-Hop Conflict Resolution (`MAB CR-MH: 10.00%`):** Single-turn deterministic retrieval still leaves substantial headroom for improvement on cascading multi-hop conflict resolution and state updates.
-3. **Long-Form Summarization (`MAB infbench_sum: 33.32%`):** Fine-grained snippet recall achieves `100%` fluency but loses contiguous narrative coverage (`Recall 35.91%`) compared to neighborhood-expanded windows.
+3. **Long-Form Summarization (`MAB infbench_sum: 33.32%`):** The fluency score received full credit, while narrative coverage remained limited (`Recall 35.91%`).
 
 ---
 
 ## Methodology, Boundaries & Verification FAQ
 
 * **Q1: What are the complete cryptographic verification digests (no truncated hashes)?**
-  * Frozen evaluation kernel binary (`mb-server`) full 64-char SHA-256: `6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba`
-  * Audited manifest (`public-audit-kit/SHA256SUMS.txt`) full 64-char SHA-256: `faa2b703d59569971b297b7f49b1950cc6066922f728cd05425d11c05c59cb1f` (covers all 19 untouched release-seal files in `public-audit-kit/`).
-* **Q2: Context injection volume, Top-K policy, and Reranker disclosure**
-  * All 5 benchmarks (6 splits, 10,957 questions) executed against the exact same frozen binary (`6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba`) and unified default retrieval path — **zero per-benchmark hyperparameter branches, zero LLM-based rerankers, and zero external neural rerankers**.
-  * **Context Injection & Commercial Boundary**: LongMemOS explicitly trades zero write-time LLM/embedding tokens for verbatim read-time evidence injection under a single frozen retrieval profile across all 5 benchmarks (no per-benchmark tuning, no external reranker). Internal pagination, candidate-budget, and context-packing parameters are proprietary commercial engine internals; third-party evaluators may directly measure end-to-end token usage, latency, and recall behavior on their own blind datasets via our 72-hour isolated black-box gateway (`eval@longmemos.com`).
+  * Frozen evaluation build full 64-char SHA-256: `6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba`
+  * Audited manifest (`public-audit-kit/SHA256SUMS.txt`) SHA-256 `faa2b703d59569971b297b7f49b1950cc6066922f728cd05425d11c05c59cb1f`. The package contains the manifest and the 18 files it lists.
+* **Q2. How can I compare retrieval conditions?**
+  * The five benchmarks used one frozen build and a common retrieval configuration. The kit records results for each question.
+  * Measure token usage, latency and recall on your own questions through a [black-box evaluation](./VERIFICATION_REQUEST.md). Report the dataset, scoring method and evidence budget alongside the result.
 * **Q3: Strict metric boundaries & non-exaggeration disclosures**
   * **First-Party & Preprint Status:** This repository is a **First-Party Public Audit Kit** (independently offline-recomputable via `verify_public_kit.py`, **not** a third-party audit). The accompanying technical report is published on arXiv ([`arXiv:2612.04831`](https://arxiv.org/abs/2612.04831), DOI: [`10.48550/arXiv.2612.04831`](https://doi.org/10.48550/arXiv.2612.04831)) and archived on Zenodo (`10.5281/zenodo.24623205`; technical preprint, not yet peer-reviewed).
   * **LoCoMo 3-Way Split Reporting:** We explicitly distinguish **Categories 1–4 standard (`92.86%`, `1,430/1,540`, aligned with 4-category industry convention)**, **Category 5 adversarial abstention (`65.02%`, `290/446`, disclosed weakness)**, and the **Full 5-Category total (`86.61%`, `1,720/1,986`)**.
   * **MemoryAgentBench Strict Alignment & Pairwise Test:** Different papers aggregate the 14 canonical sources differently, so we publish all 5 standard formulas side-by-side. Under strict Table-1 R@5 alignment (`63.6383%` / `63.64%`) against 7-turn `gpt-5-mini` agentic Infini Memory-A (`64.70%`), **we do not claim to exceed Infini** — this is reported strictly as a **System-Level** comparison, alongside our matched-input paired experiment across 225 questions (**`AB-225`**).
   * **BEAM Stress Memory vs. Typical Idle RAM:** **BEAM 1M (`73.86%`)** and **BEAM 10M (`62.00%`, stress-test peak RSS `~195 MB`)** represent extreme multi-million-token stress workloads and are physically distinct from typical desktop/edge idle resident RAM (`~75 MB`, `47.1 MiB` observed floor).
-  * **LongMemEval-M Ingestion & Retrieval:** Conversations are ingested turn-by-turn into local deterministic storage followed by single-turn deterministic retrieval — **not** by stuffing 1.5M tokens into a single full-context prompt.
+  * **LongMemEval-M.** The evaluation used turn-by-turn ingestion and a single retrieval turn. The 1.5M-token figure refers to the conversation history.
   * **PersonaMem-v2 Pre-Processing & Campaign Trace:** All 200 `role=system` user-profile headers were stripped prior to ingestion per official PersonaMem-v2 protocol. Across 59,197 ledger records in the 7,071-question Run 1 + Run 2 campaign, 3 transient 0-byte upstream network drops (1 in Run 1, 2 in Run 2) were handled via append-only operator retry authorization with full trace retention, zero altered historical rows, and total Stage-J GPT-4o judge cost `USD 27.6100`.
-* **Q4: How does Zero-LLM-Write perform memory management and compliant deletion (`ask_to_forget`)?**
-  * **Zero-LLM-Write != Zero Memory Operations:** Ingestion writes to an append-only immutable truth ledger where state updates and conflicts are resolved via deterministic `supersedes` version chains, absolute temporal anchoring, and an in-process embedded lightweight graph index (with optional asynchronous consolidation) — rather than dumping raw chat history into a Reader LLM to guess.
-  * **Compliant Physical Deletion (`ask_to_forget`):** Enterprise deployments enforce irreversible physical deletion via **scope-level Sub-DEK Crypto-Shredding + instant hot in-memory index eviction** — once the scope Sub-DEK is shredded, underlying ciphertext can never be decrypted or recalled.
+* **Q4. What do write-time cost and `ask_to_forget` measure?**
+  * **Write-time cost.** Storing a record requires no LLM call. Generating an answer from retrieved passages is a separate operation.
+  * **Deletion tests.** The PersonaMem-v2 `ask_to_forget` score measures responses to the benchmark’s questions. For deployment-specific deletion requirements, request a separate verification exercise.
 * **Q5: Commercial closed-source boundary & 72-hour black-box blind evaluation**
-  * The core retrieval binary is commercial closed-source software; **we do not provide source-level reproducible builds or direct raw binary downloads**.
-  * Third-party evaluators, academic reviewers, and enterprise teams can request a **72-hour isolated black-box blind evaluation gateway** API key (`eval@longmemos.com` + [UAMP Specification v0.2.0](https://github.com/LongmemOS/uamp-spec), see [`VERIFICATION_REQUEST.md`](./VERIFICATION_REQUEST.md)) to test private unseen datasets directly against the frozen binary (`6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba`), or schedule an NDA air-gapped on-site blind evaluation.
+  * LongMemOS is commercial closed-source software. The audit kit supports offline score recomputation.
+  * For a private evaluation, follow the [request procedure](./VERIFICATION_REQUEST.md) and specify the build to test. Use the [UAMP v1.0.0 specification](https://github.com/LongmemOS/uamp-spec) to review the protocol.
+
 ---
 
 ## Scenario-Routed References & Fixed Releases
@@ -195,7 +220,7 @@ We explicitly disclose three empirical weaknesses of the frozen `6fe5dc92554adaa
 * **arXiv Technical Preprint (`cs.AI`)**: https://arxiv.org/abs/2612.04831 (PDF: https://arxiv.org/pdf/2612.04831 · DOI: https://doi.org/10.48550/arXiv.2612.04831)
 * **Sakura Internet AI Engine Japanese 50Q Benchmark (Project Aoba, Zennfes Autumn 2026)**: [`examples/sakura-project-aoba-50q/`](./examples/sakura-project-aoba-50q/) (50-question synthetic JA dataset, full failure logs, minimal reproducer; companion Zenn article: https://zenn.dev/longmemos/articles/25849c4cb92301)
 * **Pinned Audit Kit Release (`v2.0.5-audit-20261127`)**: https://github.com/LongmemOS/longmemos-benchmarks/releases/tag/v2.0.5-audit-20261127
-* **Pinned UAMP Open Protocol Release (`v0.2.0`)**: https://github.com/LongmemOS/uamp-spec/releases/tag/v0.2.0
+* **UAMP specification tag** · [UAMP v1.0.0](https://github.com/LongmemOS/uamp-spec/tree/v1.0.0)
 * **LoCoMo Cat 5 Abstention & Byte-Span Provenance (EN Technical Note)**: https://longmemos.com/adversarial-abstention-byte-span-provenance-agentic-memory-os-20261202
 * **Temporal Rule Audit & UTF-8 Byte-Offset Architecture (JA Documentation)**: https://longmemos.com/ja/rag-limits-temporal-rule-audit-longmemeval-2026 | https://longmemos.com/ja/byte-offset-sha256-evidence-chain-onprem-llm-memory-20261202
 * **Enterprise / Blind Evaluation Inquiries**: https://longmemos.com/#inquiryForm (JA: https://longmemos.com/ja#inquiryForm)
